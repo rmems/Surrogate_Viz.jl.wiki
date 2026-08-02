@@ -27,8 +27,6 @@ The dashboard generation follows a strict one-way data flow where simulator outp
 
 ### Telemetry Ingestion Flow
 
-The following diagram illustrates how raw run artifacts are processed into the final dashboard:
-
 ```mermaid
 flowchart TD
     A[corinth-canal Artifacts] --> B[ingest_saaq_bundles.jl]
@@ -36,26 +34,12 @@ flowchart TD
     C --> D[build_saaq_dashboard.jl]
     D --> E[Static HTML Dashboard]
     D --> F[Summary Markdown]
-    
-    subgraph "Artifact Components"
-        A1[run_manifest.json] -.-> A
-        A2[summary.json] -.-> A
-        A3[latent_telemetry.csv] -.-> A
-        A4[tick_telemetry.txt] -.-> A
-    end
-
-    subgraph "Normalized Tables"
-        C1[runs_table.csv] -.-> C
-        C2[metrics_table.csv] -.-> C
-        C3[warnings_table.csv] -.-> C
-    end
 ```
 Sources: [README.md:105-132](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:179-188](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
 
 ## Core Components and Artifacts
 
 ### Bundle Structure
-Each SAAQ validation bundle represents a single execution of the simulator and must contain specific files to be considered valid for dashboard inclusion.
 
 | File | Requirement | Purpose |
 | :--- | :--- | :--- |
@@ -64,38 +48,22 @@ Each SAAQ validation bundle represents a single execution of the simulator and m
 | `latent_telemetry.csv` | Optional/Paired | 508-neuron latent telemetry or RE4 path tracing data. |
 | `tick_telemetry.txt` | Optional | Raw tick-by-tick logs from the simulator. |
 
-Sources: [README.md:105-112](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json:35-40]()
+Sources: [README.md:105-112](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
 
 ### Key Metrics Tracked
-The dashboard calculates several delta metrics between "baseline" (heartbeat off) and "treatment" (heartbeat on) runs to validate the `SaaqV1_5SqrtRate` rule implementation.
 
 *   **Mean/Max Delta:** The difference in SAAQ target values between paired runs.
-*   **Routing Entropy:** Measures the distribution of routing probabilities, often using the `routing_entropy` column.
+*   **Routing Entropy:** Measures the distribution of routing probabilities.
 *   **Ticks Completed:** Ensures both runs in a pair processed the same amount of telemetry.
-*   **Repeat Determinism:** A status check (e.g., "matched") confirming the simulator produced consistent results across repeats.
+*   **Repeat Determinism:** Confirming the simulator produced consistent results across repeats.
 
-Sources: [outputs/olmoe-1b-7b/dashboards/saaq15_re4_heartbeat_comparison.md:10-25](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/olmoe-1b-7b/dashboards/saaq15_re4_heartbeat_comparison.md), [test/fixtures/bundles/successful_synthetic/summary.json:15-22]()
+Sources: [outputs/olmoe-1b-7b/dashboards/saaq15_re4_heartbeat_comparison.md:10-25](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/olmoe-1b-7b/dashboards/saaq15_re4_heartbeat_comparison.md)
 
 ## Multi-Model Comparison (Full Lineup)
 
-The dashboard provides a "Full Lineup" view to compare the effects of SAAQ 1.5 across different Mixture-of-Experts (MoE) models. This comparison is used to track how different architectures (e.g., Olmoe, Qwen3Moe, Gemma4) respond to heartbeat controls.
-
-```mermaid
-sequenceDiagram
-    participant S as Script: compare_full_lineup.jl
-    participant D as Data: corinth_runs/
-    participant O as Output: dashboards/
-    
-    S->>D: Load baseline/treatment pairs for all Slugs
-    D-->>S: Return latent_telemetry.csv (off vs on)
-    S->>S: Compute Delta (on - off)
-    S->>S: Generate PNG Comparison Plots
-    S->>O: Write full_lineup_saaq15_comparison.md
-```
-Sources: [README.md:155-163](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:1-10](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+The dashboard provides a "Full Lineup" view to compare the effects of SAAQ 1.5 across different Mixture-of-Experts (MoE) models.
 
 ### Supported Model Slugs
-The dashboard currently tracks several active MoE models:
 1. `olmoe_1b_7b_f16`
 2. `qwen3_moe_iq3_m`
 3. `gemma4_26b_a4b_iq4_nl`
@@ -106,22 +74,16 @@ Sources: [README.md:37-52](https://github.com/rmems/Surrogate_Viz.jl/blob/main/R
 
 ## Configuration and Execution
 
-Validation and dashboard building are handled through specific Julia scripts. The `MODEL` environment variable is used to target specific model outputs during dashboard generation.
-
 ```bash
-# Example: Generate SAAQ 1.5 validation for Qwen3
 MODEL="qwen3_moe_iq3_m" julia plot_saaq1_5_validation.jl
-
-# Example: Ingest bundles and build report
 julia --project=. scripts/ingest_saaq_bundles.jl test/fixtures/bundles/ /tmp/saaq_normalized/
 julia --project=. scripts/build_saaq_dashboard.jl /tmp/saaq_normalized/ /tmp/reports/
 ```
 Sources: [README.md:21-23](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:54-55](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:120-132](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
 
 ## Summary
-The SAAQ 1.5 Validation Dashboard serves as the primary verification layer for `Surrogate_Viz.jl`, ensuring that telemetry emitted by the Rust simulator aligns with symbolic regression discoveries. By providing automated ingestion and paired-run delta analysis, it allows developers to quantify the impact of heartbeat signals on routing entropy and SAAQ target rates across various MoE architectures.
 
-Sources: [README.md:4-6](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:179-188](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:150-157](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+The SAAQ 1.5 Validation Dashboard serves as the primary verification layer for `Surrogate_Viz.jl`, ensuring that telemetry emitted by the Rust simulator aligns with symbolic regression discoveries.
 
 ---
 
