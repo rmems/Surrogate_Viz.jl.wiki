@@ -31,6 +31,9 @@ Sources: [README.md:14-18](https://github.com/rmems/Surrogate_Viz.jl/blob/main/R
 * Paired-run mechanics on `CPUBackend`
 * SaaqBundleLoader / SaaqNormalizer / Grok-Ozempic fixtures
 * CUDA backend parity when available, graceful fallback otherwise
+* Centralized label registry (#49): `KNOWN_MODEL_SLUGS` ↔ `MODEL_DISPLAY` consistency asserted — roster drift is a test failure
+* Script load smoke tests (#52): `test/smoke_scripts_test.jl` loads every guarded script entry point without executing pipelines
+* Telemetry provenance (`test/telemetry_provenance_test.jl`)
 
 Sources: [README.md:154-167](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
 
@@ -40,6 +43,6 @@ Manifests under `test/fixtures/bundles/` cover successful synthetic, skipped, un
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `e01be2e`*
+*Last updated: 2026-09-16*
+*Updated by: KAI (wiki refresh)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

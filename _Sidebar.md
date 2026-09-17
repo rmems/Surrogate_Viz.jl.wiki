@@ -29,8 +29,10 @@
 - [Grok-Ozempic CLI](Grok-Ozempic-CLI)
 - [Test Suite Overview](Test-Suite-Overview)
 - [Troubleshooting & Fixes](Troubleshooting-and-Fixes)
+- [Label Registry](Label-Registry)
+- [CI, Docker, and Runners](CI-Docker-and-Runners)
 
 ---
 *Cubic AI Wiki*
 *Grok Build: Grok 4.5 (high)*
-*tip `e01be2e`*
+*tip `1a0d559`*

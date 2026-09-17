@@ -82,6 +82,14 @@ Issues encountered during ingestion are categorized into two primary structures:
 These are flattened into the `issues_table.csv` during normalization, which includes the bundle path, issue category, affected tensor, and severity.
 Sources: [README.md:181-183](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:200-202](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
 
+## Load failures are reported, not skipped (#62)
+
+Bundles that **fail to load** (e.g. `validation.report.json` missing or
+unreadable) are now surfaced as explicit failures — validation errors loudly
+(`src/grok_ozempic.jl` errors on a missing report) and batch ingestion reports
+the failing bundle. Previously such bundles were skipped silently, which could
+make a partial run look complete.
+
 ## Programmatic and CLI Interface
 
 `Surrogate_Viz.jl` provides both a developer API and a CLI for ingestion.
@@ -136,6 +144,6 @@ Grok-Ozempic Bundle Ingestion provides a robust mechanism for translating model 
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `e01be2e`*
+*Last updated: 2026-09-16*
+*Updated by: KAI (wiki refresh)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

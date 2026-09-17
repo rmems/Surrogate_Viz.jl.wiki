@@ -62,6 +62,16 @@ The project utilizes `SymbolicRegression.jl` to find mathematical expressions th
 
 Sources: [README.md:113](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:19-20](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md), [Project.toml:13](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml)
 
+### `SAAQ_discovery.jl` refactor (#60)
+
+The hardware-telemetry discovery prototype now has a `main()` guarded by a
+`PROGRAM_FILE` check — loading the file (e.g. from the test suite) no longer
+activates a project or runs the pipeline as a side effect. It uses the modern
+`SymbolicRegression.jl` API, and its header is explicit about what the script
+does *not* prove: the SNN firing-rate feature is a stand-in derived from GPU
+temperature, and the target is a normalized power sum, not an observed
+compression level. Read that header before trusting any output.
+
 ### Backend Abstraction
 Discovery tasks can be accelerated depending on available hardware, managed through a `ComputeBackend` abstraction.
 
@@ -115,6 +125,6 @@ Sources: [README.md:4-8](https://github.com/rmems/Surrogate_Viz.jl/blob/main/REA
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `e01be2e`*
+*Last updated: 2026-09-16*
+*Updated by: KAI (wiki refresh)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

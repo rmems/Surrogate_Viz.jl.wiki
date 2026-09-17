@@ -46,6 +46,11 @@ flowchart TD
 ```
 The workflow ensures that only "blessed" or matching runs are compared by validating `repeat_idx`, `model_slug`, and `telemetry_source` across the pair.
 
+Since #59, `compare_saaq1_5_baseline_pair.jl` **explains why the baseline-pair
+filter matched nothing** instead of dying silently: "no blessed runs matched",
+"expected exactly 1 baseline run, found N", or "expected exactly 1 treatment
+run, found N" — the actual cause is in the message, not in a fixed narrative.
+
 Sources: [README.md:83-90](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:155-165](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [test/fixtures/selected_runs.toml:1-26](https://github.com/rmems/Surrogate_Viz.jl/blob/main/test/fixtures/selected_runs.toml)
 
 ## Key Components and Functions
@@ -125,6 +130,6 @@ Sources: [README.md:1-10](https://github.com/rmems/Surrogate_Viz.jl/blob/main/RE
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `e01be2e`*
+*Last updated: 2026-09-16*
+*Updated by: KAI (wiki refresh)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

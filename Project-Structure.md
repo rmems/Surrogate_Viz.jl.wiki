@@ -138,8 +138,17 @@ classDiagram
 
 Sources: [README.md:54-68](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:133-141](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [scripts/Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/main/scripts/Project.toml)
 
+## Script entry points are guarded (#52, #61)
+
+The top-level scripts (`compare_full_lineup_saaq1_5.jl`,
+`compare_saaq1_5_baseline_pair.jl`, `import_corinth_runs.jl`,
+`plot_latent_space.jl`, `plot_saaq1_5_validation.jl`, `SAAQ_discovery.jl`, and
+`scripts/*.jl`) use `PROGRAM_FILE`-guarded `main()` entry points and accept
+`--help`. Loading a script (e.g. from `test/smoke_scripts_test.jl`, which runs
+load smoke tests over them) no longer executes the pipeline as a side effect.
+
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `e01be2e`*
+*Last updated: 2026-09-16*
+*Updated by: KAI (wiki refresh)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

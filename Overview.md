@@ -5,7 +5,7 @@ Hub for **Surrogate_Viz.jl**: Julia SymbolicRegression + visualization workbench
 | | |
 |--|--|
 | **Repo** | https://github.com/rmems/Surrogate_Viz.jl |
-| **Package tip** | `e01be2e` |
+| **Package tip** | `1a0d559` |
 | **Cubic AI Wiki** | [https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl](https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) |
 | **Maintained by** | Grok Build: Grok 4.5 (high) |
 
@@ -28,6 +28,6 @@ Consume dual-SAAQ CSVs and tick telemetry; produce SR.jl hall-of-fame discoverie
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `e01be2e`*
+*Last updated: 2026-09-16*
+*Updated by: KAI (wiki refresh)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

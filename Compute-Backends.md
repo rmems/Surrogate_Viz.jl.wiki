@@ -40,6 +40,17 @@ Sources: [README.md:107-112](https://github.com/rmems/Surrogate_Viz.jl/blob/main
 
 The system uses runtime loading and standard Julia dispatch to manage the optional CUDA dependency. If a user attempts to use `CUDABackend()` without a functional CUDA installation, the system provides a graceful fallback to the CPU implementation with a warning.
 
+### Walker-density fallback is announced (#57)
+
+`walker_density_bins_and_counts` (`src/kernels.jl`, re-exported by
+`Surrogate_Viz.jl`) picks the GPU-backed walker-density histogram only when
+CUDA is installed **and** functional; otherwise it falls back to the CPU path
+**and says so** — a `@warn` names the reason, e.g. "CUDA is not functional;
+using CPU fallback for the walker density histogram", or (CUDA present but the
+`CUDABackendExt` extension not loaded) suggests `using CUDA` to enable the GPU
+path. Before #57 the code silently fell back in some configurations, and one
+warning message disagreed with the actual selection logic.
+
 ```mermaid
 flowchart TD
     Start[User Call] --> Input{Backend Type?}
@@ -114,6 +125,6 @@ The Compute Backend system in `Surrogate_Viz.jl` provides a flexible and scalabl
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `e01be2e`*
+*Last updated: 2026-09-16*
+*Updated by: KAI (wiki refresh)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

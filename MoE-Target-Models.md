@@ -41,6 +41,12 @@ The following table details the primary MoE models currently supported by the wo
 | `kimi_vl_a3b_q6_k` | Kimi VL |
 | `marco_nano_base_q8_0` | Qwen3-MoE family variant |
 
+> Since #56 this table's source of truth is the code, not prose:
+> [`src/labels.jl`](https://github.com/rmems/Surrogate_Viz.jl/blob/main/src/labels.jl)
+> declares the roster once as `KNOWN_MODEL_SLUGS` (with `pretty_model` display
+> names); `known_model_slugs_consistent()` asserts the roster and
+> `MODEL_DISPLAY` never drift apart. See [Label Registry](Label-Registry).
+
 Sources: [README.md:38-51](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:8-12](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
 
 ### Model Environment Configuration
@@ -141,6 +147,6 @@ Sources: [README.md:38-51](https://github.com/rmems/Surrogate_Viz.jl/blob/main/R
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `e01be2e`*
+*Last updated: 2026-09-16*
+*Updated by: KAI (wiki refresh)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

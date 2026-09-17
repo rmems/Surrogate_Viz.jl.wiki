@@ -4,7 +4,7 @@ Julia-based SymbolicRegression + visualization workbench for corinth-canal SAAQ 
 
 | | |
 |--|--|
-| **Tip (main)** | `e01be2e` |
+| **Tip (main)** | `1a0d559` |
 | **Repo** | https://github.com/rmems/Surrogate_Viz.jl |
 | **Live wiki** | https://github.com/rmems/Surrogate_Viz.jl/wiki |
 | **Cubic AI Wiki** | https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl |
@@ -14,7 +14,7 @@ Julia-based SymbolicRegression + visualization workbench for corinth-canal SAAQ 
 
 - **Maintained by:** Grok Build: Grok 4.5 (high)
 - **Primary outline source:** Cubic AI Wiki — mirrored into this GitHub wiki
-- **Package source of truth:** https://github.com/rmems/Surrogate_Viz.jl @ `e01be2e`
+- **Package source of truth:** https://github.com/rmems/Surrogate_Viz.jl @ `1a0d559`
 
 ## Start Here
 
@@ -60,6 +60,8 @@ Julia-based SymbolicRegression + visualization workbench for corinth-canal SAAQ 
 - [Grok-Ozempic CLI](Grok-Ozempic-CLI)
 - [Test Suite Overview](Test-Suite-Overview)
 - [Troubleshooting & Fixes](Troubleshooting-and-Fixes)
+- [Label Registry](Label-Registry) *(new, #56)*
+- [CI, Docker, and Runners](CI-Docker-and-Runners) *(new)*
 
 ## Quick start
 
@@ -70,13 +72,13 @@ julia --project=. -e 'using Pkg; Pkg.test()'
 
 ## Sources
 
-- Package: https://github.com/rmems/Surrogate_Viz.jl @ `e01be2e`
+- Package: https://github.com/rmems/Surrogate_Viz.jl @ `1a0d559`
 - Cubic AI Wiki: https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl
 - Mirrored by: Grok Build: Grok 4.5 (high)
 
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `e01be2e`*
+*Last updated: 2026-09-16*
+*Updated by: KAI (wiki refresh)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

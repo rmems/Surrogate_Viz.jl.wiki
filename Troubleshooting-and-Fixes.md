@@ -42,6 +42,23 @@ If `CUDABackend()` is unavailable, the system warns and falls back to `CPUBacken
 
 Sources: [README.md:120-138](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
 
+### Walker-density fallback is announced (#57)
+
+`walker_density_bins_and_counts` chooses the GPU path only when CUDA is
+functional; otherwise it falls back to CPU **with a `@warn` naming the reason**
+(CUDA not functional, or `CUDABackendExt` not loaded — in which case `using
+CUDA` is suggested). If you see that warning, check the CUDA installation or
+`using CUDA` first.
+
+## Bundle load failures
+
+- **grok-ozempic (#62):** bundles that fail to load are now reported, not
+  skipped silently. A missing `validation.report.json` errors loudly.
+- **Baseline-pair filter (#59):** "no blessed runs matched" / "expected exactly
+  1 baseline run, found N" / "expected exactly 1 treatment run, found N" now
+  name the actual cause — check `repeat_idx`, `model_slug`, and
+  `telemetry_source` alignment across the pair.
+
 ## Environment Fix
 
 ```bash
@@ -51,6 +68,6 @@ Sources: [README.md:14-15](https://github.com/rmems/Surrogate_Viz.jl/blob/main/R
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `e01be2e`*
+*Last updated: 2026-09-16*
+*Updated by: KAI (wiki refresh)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

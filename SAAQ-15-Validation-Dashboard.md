@@ -64,13 +64,24 @@ Sources: [outputs/olmoe-1b-7b/dashboards/saaq15_re4_heartbeat_comparison.md:10-2
 The dashboard provides a "Full Lineup" view to compare the effects of SAAQ 1.5 across different Mixture-of-Experts (MoE) models.
 
 ### Supported Model Slugs
-1. `olmoe_1b_7b_f16`
-2. `qwen3_moe_iq3_m`
-3. `gemma4_26b_a4b_iq4_nl`
-4. `deepseek_coder_v2_lite_q6_k_l`
-5. `llama_3_2_dark_champion_q5_k_m`
 
-Sources: [README.md:37-52](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+The lineup is declared once in `src/labels.jl` (`KNOWN_MODEL_SLUGS`) — see
+[Label Registry](Label-Registry). Do not copy the slug list into new code;
+use `pretty_model` / `Surrogate_Viz.KNOWN_MODEL_SLUGS`.
+
+## Badges: telemetry provenance, not validation status (#53)
+
+The dashboard renders **two distinct badge families** (separate CSS classes in
+`scripts/build_saaq_dashboard.jl`, so they can never be confused):
+
+- `badge-real` / `badge-synthetic` / `badge-skipped` / `badge-failed` — run
+  `status`
+- `prov-*` — **telemetry provenance** (where the data actually came from)
+
+Since #53 the badges headline *provenance*, not validation status: a run can
+be `completed` (green status) while its telemetry is synthetic, and the
+dashboard now says so up front instead of letting a green badge imply real
+hardware data.
 
 ## Configuration and Execution
 
@@ -87,6 +98,6 @@ The SAAQ 1.5 Validation Dashboard serves as the primary verification layer for `
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `e01be2e`*
+*Last updated: 2026-09-16*
+*Updated by: KAI (wiki refresh)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

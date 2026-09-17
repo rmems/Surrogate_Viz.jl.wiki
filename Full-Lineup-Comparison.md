@@ -58,17 +58,21 @@ Sources: [README.md:113-118](https://github.com/rmems/Surrogate_Viz.jl/blob/main
 
 ## Target Models and Families
 
-The comparison covers a diverse set of MoE architectures. The lineage of these models is tracked via "slugs" derived from the project's configuration.
+The comparison covers a diverse set of MoE architectures. Since #56 the lineup
+is **declared exactly once** in [`src/labels.jl`](https://github.com/rmems/Surrogate_Viz.jl/blob/main/src/labels.jl)
+(`KNOWN_MODEL_SLUGS`, in canonical presentation order) — the old per-script
+`MODEL_ORDER` / `MODELS` copies are gone. See [Label Registry](Label-Registry).
 
-| Model Slug | Architecture Family | Notes |
-| :--- | :--- | :--- |
-| `olmoe_baseline` | `Olmoe` | Formerly `olmoe_1b_7b_f16` |
-| `qwen3_moe_i1_iq3_m` | `Qwen3Moe` | Formerly `qwen3_moe_iq3_m` |
-| `gemma4_26b_a4b_iq4_nl` | `Gemma4` | |
-| `deepseek_coder_v2_lite_q6_k_l` | `DeepSeek2` | |
-| `llama_3_2_dark_champion_q5_k_m` | `LlamaMoe` | |
-
-Sources: [README.md:34-45](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:117-123](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+| Slug | Display name |
+| :--- | :--- |
+| `olmoe_1b_7b_f16` | OLMoE 1B-7B |
+| `qwen3_moe_iq3_m` | Qwen3 MoE |
+| `gemma4_26b_a4b_iq4_nl` | Gemma4 26B-A4B |
+| `deepseek_coder_v2_lite_q6_k_l` | DeepSeek Coder V2 Lite |
+| `llama_3_2_dark_champion_q5_k_m` | Llama 3.2 Dark Champion |
+| `zaya1_8b_q8_0` | Zaya 1.8B |
+| `kimi_vl_a3b_q6_k` | Kimi VL A3B |
+| `marco_nano_base_q8_0` | Marco Nano Base |
 
 ## Key Metrics and Data Structures
 
@@ -112,6 +116,10 @@ Sources: [test/fixtures/bundles/unknown_extras/run_manifest.json:2-19](), [READM
 2.  **Compare**: `julia --project=. compare_full_lineup_saaq1_5.jl` iterates through the lineup.
 3.  **Output**: Generates `outputs/full_lineup/full_lineup_saaq15_comparison.md` and associated model PNGs.
 
+Since #61/#52 the top-level script entry points are guarded (`PROGRAM_FILE` check)
+and accept `--help`; loading them (e.g. from the test suite) no longer executes
+the pipeline as a side effect.
+
 The system requires `CSV.jl`, `DataFrames.jl`, and `Plots.jl` to handle the analytical pipeline. If a CUDA-capable GPU is available, the `CUDABackend()` can be used to accelerate the `compute_delta_per_tick` operations via `CUDA.jl`.
 Sources: [README.md:55-68](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:117-124](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [Project.toml:5-15](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml), [dev/Manifest.toml:161-170](https://github.com/rmems/Surrogate_Viz.jl/blob/main/dev/Manifest.toml)
 
@@ -120,6 +128,6 @@ Full Lineup Comparison provides a standardized method for evaluating model stabi
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `e01be2e`*
+*Last updated: 2026-09-16*
+*Updated by: KAI (wiki refresh)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
