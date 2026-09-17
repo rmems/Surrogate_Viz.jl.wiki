@@ -97,8 +97,8 @@ The normalization logic is partitioned into specific files within the `src/norma
 |---|---|---|
 | **SaaqNormalizer** | Converts SAAQ bundles into DataFrames. | `src/normalizers/SaaqNormalizer.jl` |
 | **GrokOzempicNormalizer** | Processes validation reports and failure vectors. | `src/normalizers/GrokOzempicNormalizer.jl` |
-| **SaaqBundleLoader** | Validates internal consistency of bundles before ingestion. | `src/Surrogate_Viz.jl` |
-| **ComputeBackend** | Provides abstraction for processing large telemetry CSVs (CPU/CUDA). | `src/backend.jl`, `src/cuda_backend.jl` |
+| **Bundle loader** | Loads and validates manifests/summaries via `load_saaq_bundle` / `validate_saaq_bundle`. | `src/Surrogate_Viz.jl` |
+| **ComputeBackend** | Provides abstraction for processing large telemetry CSVs (CPU/CUDA). | `src/backend.jl`, `ext/CUDABackendExt.jl` |
 
 Sources: [README.md:52-60](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:213-214](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [Project.toml:5-15](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml)
 

@@ -61,7 +61,7 @@ Sources: [README.md:73-86](https://github.com/rmems/Surrogate_Viz.jl/blob/main/R
 ### Symbolic Regression Drivers
 The workbench utilizes specific scripts to target different telemetry layers:
 *   **`SAAQ_discovery.jl`**: Performs SR over raw RE4 telemetry.
-*   **`SAAQ_latent_discovery.jl`**: Targets the 508-neuron latent telemetry layer for expression discovery.
+*   **`SAAQ_latent_discovery.jl`**: Targets the population-level latent telemetry columns for expression discovery.
 
 Sources: [README.md:65-66](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
 
@@ -98,7 +98,7 @@ The workbench implements paired-run logic to compare "heartbeat_off" and "heartb
 
 ```mermaid
 sequenceDiagram
-    participant B as SaaqBundleLoader
+    participant B as bundle loader (load_saaq_bundle)
     participant N as SaaqNormalizer
     participant S as SR_Engine
     

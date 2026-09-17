@@ -31,7 +31,7 @@ The ingestion process follows a structured path from artifact identification to 
 ```mermaid
 flowchart TD
     A[Input Directory] --> B{Find Manifests}
-    B -- run_manifest.json --> C[SaaqBundleLoader]
+    B -- run_manifest.json --> C[load_saaq_bundle / validate_saaq_bundle]
     C --> D[SaaqNormalizer]
     D --> E[Normalized CSVs]
     E --> F[Dashboard Builder]
@@ -54,7 +54,7 @@ Sources: [README.md:139-166](https://github.com/rmems/Surrogate_Viz.jl/blob/main
 | `scripts/ingest_saaq_bundles.jl` | Recursively crawls a directory tree to produce three core normalized CSV tables. |
 | `scripts/build_saaq_dashboard.jl` | Consumes normalized CSVs to generate static HTML dashboards and Markdown summaries. |
 | `SaaqNormalizer.jl` | Core logic for converting SAAQ bundles into Julia DataFrames. |
-| `SaaqBundleLoader.jl` | Logic for loading and validating manifest and summary JSON files. |
+| `src/Surrogate_Viz.jl` (`load_saaq_bundle` / `validate_saaq_bundle`) | Logic for loading and validating manifest and summary JSON files. |
 
 Sources: [README.md:105-115](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:144-156](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
 

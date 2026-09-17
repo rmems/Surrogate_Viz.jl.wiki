@@ -85,7 +85,7 @@ The core analytical purpose of the project is to run Symbolic Regression over la
 
 ### Latent Discovery Flow
 1.  **Ingestion**: `import_corinth_runs.jl` pulls telemetry from `corinth-canal`.
-2.  **Discovery**: `SAAQ_latent_discovery.jl` executes `SymbolicRegression.jl` over 508-neuron latent telemetry.
+2.  **Discovery**: `SAAQ_latent_discovery.jl` executes `SymbolicRegression.jl` over population-level latent telemetry (per-timestep population aggregates imported from `corinth-canal` runs; CUDA kernels run on the RTX 5080).
 3.  **Visualization**: Dashboard scripts (e.g., `plot_saaq1_5_validation.jl`) generate PNG artifacts and Markdown reports.
 
 Sources: [README.md:70-101](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:1-20](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)

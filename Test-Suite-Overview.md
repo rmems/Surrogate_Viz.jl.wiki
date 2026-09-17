@@ -29,7 +29,7 @@ Sources: [README.md:14-18](https://github.com/rmems/Surrogate_Viz.jl/blob/main/R
 * Module exports and utility functions (`fmt`, `to_float64_vec`, `to_int_ms`)
 * Column detection (`detect_delta_column`, `maybe_entropy_column`)
 * Paired-run mechanics on `CPUBackend`
-* SaaqBundleLoader / SaaqNormalizer / Grok-Ozempic fixtures
+* Bundle loader (`load_saaq_bundle` / `validate_saaq_bundle`) / SaaqNormalizer / Grok-Ozempic fixtures
 * CUDA backend parity when available, graceful fallback otherwise
 * Centralized label registry (#49): `KNOWN_MODEL_SLUGS` ↔ `MODEL_DISPLAY` consistency asserted — roster drift is a test failure
 * Script load smoke tests (#52): `test/smoke_scripts_test.jl` loads every guarded script entry point without executing pipelines

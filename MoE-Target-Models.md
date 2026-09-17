@@ -58,7 +58,7 @@ Sources: [README.md:55-56](https://github.com/rmems/Surrogate_Viz.jl/blob/main/R
 
 ## Model Artifact Structure
 
-MoE models are processed as "bundles" containing specific identity and telemetry files. The structure is standardized to ensure compatibility with the `SaaqNormalizer` and `SaaqBundleLoader` components.
+MoE models are processed as "bundles" containing specific identity and telemetry files. The structure is standardized to ensure compatibility with the `SaaqNormalizer` and the bundle-loader functions (`load_saaq_bundle` / `validate_saaq_bundle` in `src/Surrogate_Viz.jl`).
 
 ### Data Flow and Storage
 

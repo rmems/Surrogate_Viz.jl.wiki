@@ -46,7 +46,7 @@ Latent Space Discovery relies on two primary telemetry streams imported from the
 
 | Component | File Source | Description |
 |---|---|---|
-| **Latent Telemetry** | `latent_telemetry.csv` | Contains high-dimensional (e.g., 508-neuron) activation data. |
+| **Latent Telemetry** | `latent_telemetry.csv` | Contains population-level SAAQ telemetry (`avg_pop_firing_rate_hz`, `membrane_dv_dt`, `routing_entropy`, SAAQ delta columns). |
 | **Tick Telemetry** | `tick_telemetry.txt` | Provides fine-grained timing and event data per execution tick. |
 | **Run Summary** | `summary.json` | Includes metadata on ticks completed, latent rows, and determinism. |
 
@@ -56,9 +56,9 @@ Sources: [README.md:166-175](https://github.com/rmems/Surrogate_Viz.jl/blob/main
 
 The project utilizes `SymbolicRegression.jl` to find mathematical expressions that describe the behavior of the latent space under different SAAQ conditions.
 
-*   **Script:** `SAAQ_latent_discovery.jl` performs SR over 508-neuron latent telemetry.
+*   **Script:** `SAAQ_latent_discovery.jl` performs SR over population-level latent telemetry.
 *   **Target Variables:** A key target is the `saaq_delta_q_v15_target`, which represents the quantization delta influenced by SAAQ rules.
-*   **Features:** Features often include `routing_entropy` and raw neuron activations.
+*   **Features:** The population-level columns `avg_pop_firing_rate_hz`, `membrane_dv_dt`, `routing_entropy`, `saaq_delta_q_prev`.
 
 Sources: [README.md:113](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:19-20](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md), [Project.toml:13](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml)
 

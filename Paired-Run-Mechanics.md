@@ -63,7 +63,7 @@ The implementation relies on several key modules and functions to handle the mat
 | `pairwise_summary` | Computes the differential between two runs (e.g., Treatment - Baseline). |
 | `compute_delta_per_tick` | Calculates row-by-row differences in SAAQ targets or routing entropy. |
 | `detect_delta_column` | Automatically identifies columns like `saaq_delta_q_v15_target` for analysis. |
-| `SaaqBundleLoader` | Validates the integrity and directory structure of ingested SAAQ artifacts. |
+| `load_saaq_bundle` / `validate_saaq_bundle` | Validates the integrity and directory structure of ingested SAAQ artifacts. |
 
 Sources: [README.md:180-195](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:12-25](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
 

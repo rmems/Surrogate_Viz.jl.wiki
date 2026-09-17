@@ -13,7 +13,7 @@
 
 # Latent Space Plotting
 
-Latent Space Plotting within the `Surrogate_Viz.jl` project serves as a visualization workbench for exploring and validating telemetry emitted by the `corinth-canal` simulator. It focuses on 508-neuron latent telemetry and SAAQ delta signals generated during model runs.
+Latent Space Plotting within the `Surrogate_Viz.jl` project serves as a visualization workbench for exploring and validating telemetry emitted by the `corinth-canal` simulator. It focuses on population-level latent telemetry and SAAQ delta signals generated during model runs.
 
 Sources: [README.md:1-8](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:130-134](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
 
@@ -44,7 +44,7 @@ Sources: [README.md:120-134](https://github.com/rmems/Surrogate_Viz.jl/blob/main
 
 | Script | Functionality |
 |---|---|
-| `plot_latent_space.jl` | Explores the 508-neuron latent telemetry space |
+| `plot_latent_space.jl` | Explores the population-level latent telemetry space |
 | `plot_saaq1_5_validation.jl` | Paired-run validation dashboards |
 | `compare_full_lineup_saaq1_5.jl` | Cross-model comparison plots |
 

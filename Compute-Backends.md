@@ -12,7 +12,7 @@ The following files were used as context for generating this wiki page:
 - [dev/Manifest.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/dev/Manifest.toml)
 - [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/outputs/full_lineup/full_lineup_saaq15_comparison.md)
 - [src/backend.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/src/backend.jl)
-- [src/cuda_backend.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/src/cuda_backend.jl)
+- [ext/CUDABackendExt.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/ext/CUDABackendExt.jl)
 </details>
 
 # Compute Backends
@@ -72,10 +72,10 @@ This file defines the `ComputeBackend` abstract type and the `CPUBackend` concre
 
 Sources: [README.md:114-116](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [src/backend.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/main/src/backend.jl)
 
-### CUDA Implementation (`cuda_backend.jl`)
-The `cuda_backend.jl` file contains implementations specifically optimized for NVIDIA GPUs. It utilizes `CUDA.jl` for memory management and kernel execution. This backend is loaded via an extension mechanism defined in `Project.toml`.
+### CUDA Implementation (`ext/CUDABackendExt.jl`)
+The `ext/CUDABackendExt.jl` package extension contains implementations specifically optimized for NVIDIA GPUs. It utilizes `CUDA.jl` for memory management and kernel execution. This backend is loaded via an extension mechanism defined in `Project.toml`.
 
-Sources: [Project.toml:19](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml), [src/cuda_backend.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/main/src/cuda_backend.jl)
+Sources: [Project.toml:19](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml), [ext/CUDABackendExt.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/main/ext/CUDABackendExt.jl)
 
 ### Package Extensions
 The project uses the Julia Package Extensions mechanism to keep `CUDA` as a weak dependency. This ensures that the core `Surrogate_Viz.jl` package does not have a heavy GPU dependency by default.

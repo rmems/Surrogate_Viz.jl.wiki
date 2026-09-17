@@ -33,7 +33,7 @@ The `src/` directory contains the primary logic for the `Surrogate_Viz` module. 
 | `src/Surrogate_Viz.jl` | Main module entry point; handles includes, exports, and paired-run logic. |
 | `src/backend.jl` | Defines the `ComputeBackend` abstraction (CPU vs CUDA). |
 | `src/kernels.jl` | Contains CPU-specific implementations for compute kernels. |
-| `src/cuda_backend.jl` | Provides CUDA-backed implementations via runtime loading. |
+| `ext/CUDABackendExt.jl` | Provides CUDA-backed implementations via the `CUDABackendExt` package extension. |
 | `src/normalizers/` | Contains logic to convert SAAQ and Grok-Ozempic bundles into DataFrames. |
 
 Sources: [README.md:54-62](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)

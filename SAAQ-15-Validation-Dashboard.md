@@ -45,7 +45,7 @@ Sources: [README.md:105-132](https://github.com/rmems/Surrogate_Viz.jl/blob/main
 | :--- | :--- | :--- |
 | `run_manifest.json` | Mandatory | Identity, model metadata, SAAQ rules, and telemetry source. |
 | `summary.json` | Mandatory | High-level metrics: ticks, timing, and determinism. |
-| `latent_telemetry.csv` | Optional/Paired | 508-neuron latent telemetry or RE4 path tracing data. |
+| `latent_telemetry.csv` | Optional/Paired | Population-level SAAQ latent telemetry or RE4 path tracing data. |
 | `tick_telemetry.txt` | Optional | Raw tick-by-tick logs from the simulator. |
 
 Sources: [README.md:105-112](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
