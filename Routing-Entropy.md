@@ -16,7 +16,7 @@ The following files were used as context for generating this wiki page:
 
 # Routing Entropy
 
-Routing entropy is a critical telemetry metric within the Surrogate_Viz.jl project used to quantify the distribution and predictability of expert selection in Mixture-of-Experts (MoE) models. It is specifically tracked as part of the `latent_telemetry.csv` stream emitted during simulations of SAAQ (Sparse Active Adaptive Quantization) rules.
+Routing entropy is a critical telemetry metric within the Surrogate_Viz.jl project used to quantify the distribution and predictability of expert selection in Mixture-of-Experts (MoE) models. It is specifically tracked as part of the `latent_telemetry.csv` stream emitted during simulations of SAAQ (Spiking Adaptive Activity Quantization) rules.
 
 The metric serves as a diagnostic tool to evaluate how hardware-level constraints, such as L2 Normalization, impact the "resting state" of a model's routing logic. High entropy suggests a diverse utilization of experts, while low entropy or static entropy across different prompts might indicate a failure in the hardware's adaptation to specific input signals.
 
@@ -96,6 +96,6 @@ Routing entropy provides a quantitative measure of expert selection health in Mo
 
 ---
 
-*Last updated: 2026-09-16*
+*Last updated: 2026-09-17*
 *Updated by: KAI (wiki refresh)*
 *Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

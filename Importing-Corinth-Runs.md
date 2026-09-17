@@ -16,7 +16,7 @@ The following files were used as context for generating this wiki page:
 
 # Importing Corinth Runs
 
-Importing Corinth runs is the process of migrating SAAQ (Spiking Activation Analysis Quantization) telemetry and artifacts from the `corinth-canal` simulator into the `Surrogate_Viz.jl` workbench. This data flow allows the visualization system to consume telemetry produced by the Rust-based simulator to perform Symbolic Regression (SR.jl) and generate paired-run validation dashboards.
+Importing Corinth runs is the process of migrating SAAQ (Spiking Adaptive Activity Quantization) telemetry and artifacts from the `corinth-canal` simulator into the `Surrogate_Viz.jl` workbench. This data flow allows the visualization system to consume telemetry produced by the Rust-based simulator to perform Symbolic Regression (SR.jl) and generate paired-run validation dashboards.
 
 The system facilitates a one-way data flow where the simulator acts as the producer of raw CSV and JSON artifacts, and `Surrogate_Viz.jl` acts as the consumer and analyst. This separation ensures that simulator logic remains isolated from visualization and discovery logic.
 
@@ -143,6 +143,6 @@ Sources: [README.md:270-282](https://github.com/rmems/Surrogate_Viz.jl/blob/main
 
 ---
 
-*Last updated: 2026-09-16*
+*Last updated: 2026-09-17*
 *Updated by: KAI (wiki refresh)*
 *Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

@@ -17,7 +17,7 @@ The following files were used as context for generating this wiki page:
 
 # Paired Run Mechanics
 
-Paired run mechanics refer to the architectural system within `Surrogate_Viz.jl` used to validate Mixture-of-Experts (MoE) models by comparing two distinct telemetry streams—typically a control run (baseline) and an experimental run (treatment). This system facilitates the detection of variance in routing behavior, SAAQ (Sparse Autoencoder Augmented Quantization) delta changes, and entropy shifts between different execution conditions.
+Paired run mechanics refer to the architectural system within `Surrogate_Viz.jl` used to validate Mixture-of-Experts (MoE) models by comparing two distinct telemetry streams—typically a control run (baseline) and an experimental run (treatment). This system facilitates the detection of variance in routing behavior, SAAQ (Spiking Adaptive Activity Quantization) delta changes, and entropy shifts between different execution conditions.
 
 Sources: [README.md:1-12](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/olmoe-1b-7b/dashboards/saaq15_re4_heartbeat_comparison.md:1-10](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/olmoe-1b-7b/dashboards/saaq15_re4_heartbeat_comparison.md)
 
@@ -130,6 +130,6 @@ Sources: [README.md:1-10](https://github.com/rmems/Surrogate_Viz.jl/blob/main/RE
 
 ---
 
-*Last updated: 2026-09-16*
+*Last updated: 2026-09-17*
 *Updated by: KAI (wiki refresh)*
 *Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

@@ -17,7 +17,7 @@ The following files were used as context for generating this wiki page:
 
 # Static HTML Dashboards
 
-Static HTML Dashboards in `Surrogate_Viz.jl` serve as the primary visualization layer for validating Mixture-of-Experts (MoE) target models and SAAQ (Surrogate-Assisted Activation Quantization) telemetry. These dashboards aggregate data from normalized CSV tables—generated from raw simulator outputs—into compact, human-readable formats including tables, metrics summaries, and paired-run comparison plots.
+Static HTML Dashboards in `Surrogate_Viz.jl` serve as the primary visualization layer for validating Mixture-of-Experts (MoE) target models and SAAQ (Spiking Adaptive Activity Quantization) telemetry. These dashboards aggregate data from normalized CSV tables—generated from raw simulator outputs—into compact, human-readable formats including tables, metrics summaries, and paired-run comparison plots.
 
 The dashboard system is designed to consume telemetry emitted by the Rust-based `corinth-canal` simulator, specifically focusing on paired-run validation where "baseline" and "treatment" conditions (or different prompt profiles) are compared. The output is a portable set of assets including HTML files, Markdown summaries, and supporting CSV data, localized by date and model slug.
 
@@ -138,6 +138,6 @@ Static HTML Dashboards provide a standardized interface for developers to verify
 
 ---
 
-*Last updated: 2026-09-16*
+*Last updated: 2026-09-17*
 *Updated by: KAI (wiki refresh)*
 *Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

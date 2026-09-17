@@ -17,7 +17,7 @@ The following files were used as context for generating this wiki page:
 
 # Architecture Overview
 
-Surrogate_Viz.jl is a Julia-based workbench designed for the analysis, discovery, and visualization of telemetry data emitted by the `corinth-canal` Rust simulator. The system primarily focuses on performing Symbolic Regression (via `SymbolicRegression.jl`) on SAAQ (Sequence-Aware Adaptive Quantization) telemetry and generating comparative validation dashboards for Mixture-of-Experts (MoE) models.
+Surrogate_Viz.jl is a Julia-based workbench designed for the analysis, discovery, and visualization of telemetry data emitted by the `corinth-canal` Rust simulator. The system primarily focuses on performing Symbolic Regression (via `SymbolicRegression.jl`) on SAAQ (Spiking Adaptive Activity Quantization) telemetry and generating comparative validation dashboards for Mixture-of-Experts (MoE) models.
 
 Sources: [README.md:1-10](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [Project.toml:11-20](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml)
 
@@ -132,6 +132,6 @@ Surrogate_Viz.jl serves as the analytical bridge for `corinth-canal` telemetry. 
 
 ---
 
-*Last updated: 2026-09-16*
+*Last updated: 2026-09-17*
 *Updated by: KAI (wiki refresh)*
 *Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

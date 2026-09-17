@@ -17,7 +17,7 @@ The following files were used as context for generating this wiki page:
 
 # Symbolic Regression Workbench
 
-The Symbolic Regression (SR) Workbench, implemented within the `Surrogate_Viz.jl` project, is a Julia-based environment designed for analyzing SAAQ (Spiking Architecture Activity Quantization) telemetry from the `corinth-canal` Rust simulator. It serves as a specialized driver for `SymbolicRegression.jl`, enabling the discovery of mathematical expressions that describe the behavior of Mixture-of-Experts (MoE) models and their underlying telemetry signals.
+The Symbolic Regression (SR) Workbench, implemented within the `Surrogate_Viz.jl` project, is a Julia-based environment designed for analyzing SAAQ (Spiking Adaptive Activity Quantization) telemetry from the `corinth-canal` Rust simulator. It serves as a specialized driver for `SymbolicRegression.jl`, enabling the discovery of mathematical expressions that describe the behavior of Mixture-of-Experts (MoE) models and their underlying telemetry signals.
 
 The workbench consumes dual-SAAQ CSVs and tick telemetry to produce "hall-of-fame" mathematical discoveries. These discoveries are integrated with paired-run validation dashboards to visualize model performance and signal deltas, particularly in the context of SAAQ 1.5 rule implementations.
 
@@ -126,6 +126,6 @@ The Symbolic Regression Workbench in `Surrogate_Viz.jl` provides a structured pi
 
 ---
 
-*Last updated: 2026-09-16*
+*Last updated: 2026-09-17*
 *Updated by: KAI (wiki refresh)*
 *Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

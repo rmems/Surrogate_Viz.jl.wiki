@@ -17,7 +17,7 @@ The following files were used as context for generating this wiki page:
 
 # Compute Backends
 
-The `Surrogate_Viz.jl` project utilizes a compute backend abstraction layer to support both CPU and GPU-accelerated processing of telemetry data. This system allows the workbench to handle high-volume SAAQ (Sequence-Aware Adaptive Quantization) telemetry and SymbolicRegression.jl (SR.jl) hall-of-fame discoveries across different hardware environments.
+The `Surrogate_Viz.jl` project utilizes a compute backend abstraction layer to support both CPU and GPU-accelerated processing of telemetry data. This system allows the workbench to handle high-volume SAAQ (Spiking Adaptive Activity Quantization) telemetry and SymbolicRegression.jl (SR.jl) hall-of-fame discoveries across different hardware environments.
 
 The architecture is designed with a core abstraction that facilitates dispatching compute-intensive tasks, such as calculating deltas per tick and pairwise summaries, to either pure-Julia CPU implementations or CUDA-backed GPU implementations.
 
@@ -125,6 +125,6 @@ The Compute Backend system in `Surrogate_Viz.jl` provides a flexible and scalabl
 
 ---
 
-*Last updated: 2026-09-16*
+*Last updated: 2026-09-17*
 *Updated by: KAI (wiki refresh)*
 *Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

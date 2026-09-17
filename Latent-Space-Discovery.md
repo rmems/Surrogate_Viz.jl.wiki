@@ -19,7 +19,7 @@ The following files were used as context for generating this wiki page:
 
 Latent Space Discovery in `Surrogate_Viz.jl` refers to the systematic exploration and symbolic modeling of high-dimensional internal activations within Mixture-of-Experts (MoE) models. The process utilizes telemetry data—specifically latent row data and routing entropy—emitted by the `corinth-canal` Rust simulator to discover symbolic relationships through `SymbolicRegression.jl`.
 
-The primary goal of this module is to analyze how specific control signals, such as SAAQ (Self-Adjusting Activation Quantization) rules, influence the latent representation and routing behavior across various model families like OLMoE, Qwen, and DeepSeek.
+The primary goal of this module is to analyze how specific control signals, such as SAAQ (Spiking Adaptive Activity Quantization) rules, influence the latent representation and routing behavior across various model families like OLMoE, Qwen, and DeepSeek.
 
 Sources: [README.md:1-12](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:112-118](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:1-10](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
 
@@ -125,6 +125,6 @@ Sources: [README.md:4-8](https://github.com/rmems/Surrogate_Viz.jl/blob/main/REA
 
 ---
 
-*Last updated: 2026-09-16*
+*Last updated: 2026-09-17*
 *Updated by: KAI (wiki refresh)*
 *Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

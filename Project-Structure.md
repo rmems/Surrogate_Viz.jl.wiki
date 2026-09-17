@@ -16,7 +16,7 @@ The following files were used as context for generating this wiki page:
 
 # Project Structure
 
-Surrogate_Viz.jl is a Julia-based workbench designed for symbolic regression and visualization of SAAQ (Signal-to-Afferent Action Quotient) telemetry. The project acts as a bridge between raw telemetry data emitted by the `corinth-canal` Rust simulator and high-level analytical tools like `SymbolicRegression.jl` and static HTML dashboards.
+Surrogate_Viz.jl is a Julia-based workbench designed for symbolic regression and visualization of SAAQ (Spiking Adaptive Activity Quantization) telemetry. The project acts as a bridge between raw telemetry data emitted by the `corinth-canal` Rust simulator and high-level analytical tools like `SymbolicRegression.jl` and static HTML dashboards.
 
 The architecture follows a modular design that separates data ingestion (normalization), computational backends (CPU/GPU dispatch), and reporting outputs. It utilizes a "one-way data flow" where simulator outputs are imported into the repository, processed into normalized CSV tables, and finally visualized as dashboards or symbolic models.
 
@@ -149,6 +149,6 @@ load smoke tests over them) no longer executes the pipeline as a side effect.
 
 ---
 
-*Last updated: 2026-09-16*
+*Last updated: 2026-09-17*
 *Updated by: KAI (wiki refresh)*
 *Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

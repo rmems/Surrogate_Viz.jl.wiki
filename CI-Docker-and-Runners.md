@@ -58,6 +58,6 @@ one whose result can be trusted as a gate on external contributions.
 
 ---
 
-*Last updated: 2026-09-16*
+*Last updated: 2026-09-17*
 *Updated by: KAI (wiki refresh)*
 *Sources: `.github/workflows/`, `.github/RUNNER.md`, `Dockerfile` @ package tip `1a0d559`*

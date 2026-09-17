@@ -17,7 +17,7 @@ The following files were used as context for generating this wiki page:
 
 # Full Lineup Comparison
 
-Full Lineup Comparison is a legacy analytical framework within the `Surrogate_Viz.jl` workbench used to evaluate the impact of heartbeat control signals across multiple Mixture-of-Experts (MoE) models. It specifically focuses on comparing paired runs—one with heartbeat telemetry active (`heartbeat_on`) and one without (`heartbeat_off`)—to validate the behavior of the SAAQ (Symbolic Auto-Associative Quantization) 1.5 rule across the entire campaign lineup.
+Full Lineup Comparison is a legacy analytical framework within the `Surrogate_Viz.jl` workbench used to evaluate the impact of heartbeat control signals across multiple Mixture-of-Experts (MoE) models. It specifically focuses on comparing paired runs—one with heartbeat telemetry active (`heartbeat_on`) and one without (`heartbeat_off`)—to validate the behavior of the SAAQ (Spiking Adaptive Activity Quantization) 1.5 rule across the entire campaign lineup.
 
 This module consumes telemetry data emitted by the Rust-based `corinth-canal` simulator, specifically focusing on `csv_re4_path_tracing_telemetry`. While newer experiments have shifted toward prompt-profile conditions, the full lineup comparison remains the primary method for historical paired-run analysis and cross-model delta tracking.
 Sources: [README.md:12-14](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:113-118](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:3-8](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
@@ -128,6 +128,6 @@ Full Lineup Comparison provides a standardized method for evaluating model stabi
 
 ---
 
-*Last updated: 2026-09-16*
+*Last updated: 2026-09-17*
 *Updated by: KAI (wiki refresh)*
 *Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

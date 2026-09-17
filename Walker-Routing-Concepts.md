@@ -58,7 +58,7 @@ Sources: [Research notes/Physics_SNN.md:1-8]()
 
 ## Technical Implementation and Telemetry
 
-Walker routing data is ingested through SAAQ (Symbolic Automated Analysis Quantization) bundles. These bundles contain telemetry emitted by a Rust-based simulator, which `Surrogate_Viz.jl` processes to build dashboards and discovery results.
+Walker routing data is ingested through SAAQ (Spiking Adaptive Activity Quantization) bundles. These bundles contain telemetry emitted by a Rust-based simulator, which `Surrogate_Viz.jl` processes to build dashboards and discovery results.
 
 ### Core Metrics and Telemetry
 Analysis of Walker routing relies on specific telemetry columns and metrics found in `latent_telemetry.csv` and `run_manifest.json`.
@@ -114,6 +114,6 @@ Sources: [Research notes/Physics_SNN.md:1-8](), [Research notes/notes.md:1-12]()
 
 ---
 
-*Last updated: 2026-09-16*
+*Last updated: 2026-09-17*
 *Updated by: KAI (wiki refresh)*
 *Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

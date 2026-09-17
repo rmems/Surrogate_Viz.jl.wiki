@@ -24,7 +24,7 @@ Sources: [README.md:3-8](https://github.com/rmems/Surrogate_Viz.jl/blob/main/REA
 
 ## Ingestion Architecture and Pipelines
 
-The project implements two distinct normalization pipelines: one for SAAQ (Signal-Activated Adaptive Quantization) telemetry and one for "Grok-Ozempic" validation reports. Both pipelines follow a recursive directory-walking pattern to discover raw data bundles.
+The project implements two distinct normalization pipelines: one for SAAQ (Spiking Adaptive Activity Quantization) telemetry and one for "Grok-Ozempic" validation reports. Both pipelines follow a recursive directory-walking pattern to discover raw data bundles.
 
 ### SAAQ Normalization Flow
 The SAAQ pipeline consumes run bundles containing identity manifests and execution summaries.
@@ -139,6 +139,6 @@ Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md:18-35](https://gi
 
 ---
 
-*Last updated: 2026-09-16*
+*Last updated: 2026-09-17*
 *Updated by: KAI (wiki refresh)*
 *Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

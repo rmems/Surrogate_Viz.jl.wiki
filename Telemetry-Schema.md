@@ -25,7 +25,7 @@ Sources: [README.md:1-15](https://github.com/rmems/Surrogate_Viz.jl/blob/main/RE
 
 ## Run Identity and Metadata (Run Manifest)
 
-Each run produces a `run_manifest.json` that serves as the primary identity document for the telemetry bundle. It captures the model architecture, simulation parameters, and the specific SAAQ (Surrogate-Assisted Approximation Quality) rules applied during the run.
+Each run produces a `run_manifest.json` that serves as the primary identity document for the telemetry bundle. It captures the model architecture, simulation parameters, and the specific SAAQ (Spiking Adaptive Activity Quantization) rules applied during the run.
 
 ### Manifest Fields
 
@@ -134,6 +134,6 @@ The Telemetry Schema provides a robust framework for capturing the execution sta
 
 ---
 
-*Last updated: 2026-09-16*
+*Last updated: 2026-09-17*
 *Updated by: KAI (wiki refresh)*
 *Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*

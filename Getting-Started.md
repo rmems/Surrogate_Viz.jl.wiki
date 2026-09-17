@@ -16,7 +16,7 @@ The following files were used as context for generating this wiki page:
 
 # Getting Started
 
-Surrogate_Viz.jl is a Julia-based workbench designed for Symbolic Regression (SR) and visualization of SAAQ (Sequence-Aware Adaptive Quantization) telemetry. It serves as a downstream analysis tool for data emitted by the Rust-based `corinth-canal` simulator, consuming dual-SAAQ CSVs and tick telemetry to produce "hall-of-fame" mathematical discoveries and paired-run validation dashboards.
+Surrogate_Viz.jl is a Julia-based workbench designed for Symbolic Regression (SR) and visualization of SAAQ (Spiking Adaptive Activity Quantization) telemetry. It serves as a downstream analysis tool for data emitted by the Rust-based `corinth-canal` simulator, consuming dual-SAAQ CSVs and tick telemetry to produce "hall-of-fame" mathematical discoveries and paired-run validation dashboards.
 
 Sources: [README.md:1-5](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:1-7](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
 
@@ -146,6 +146,6 @@ Sources: [README.md:5-9](https://github.com/rmems/Surrogate_Viz.jl/blob/main/REA
 
 ---
 
-*Last updated: 2026-09-16*
+*Last updated: 2026-09-17*
 *Updated by: KAI (wiki refresh)*
 *Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
