@@ -1,5 +1,7 @@
 # Surrogate_Viz.jl
 
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/Surrogate_Viz.jl?branch=main)
+
 Julia-based SymbolicRegression + visualization workbench for corinth-canal SAAQ telemetry. Ingests SAAQ / grok-ozempic bundles, normalizes to CSV, and builds validation dashboards.
 
 | | |
