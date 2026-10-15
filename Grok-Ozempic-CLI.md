@@ -1,19 +1,15 @@
-<!-- Cubic wiki source=rmems/Surrogate_Viz.jl pageRef=pg-grok-ozempic-cli mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # Grok-Ozempic CLI
 
 <details>
 <summary>Relevant source files</summary>
 
-- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/README.md)
-- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/Project.toml)
+- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
+- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Project.toml)
 </details>
-
-# Grok-Ozempic CLI
 
 Specialized toolset within `Surrogate_Viz.jl` to ingest, validate, and normalize Grok-Ozempic / MoE validation report bundles (`validation.report.json`), auditing tensor counts, router violations, and expert associations.
 
-Sources: [README.md:154-156](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Commands
 
@@ -22,7 +18,7 @@ Sources: [README.md:154-156](https://github.com/rmems/Surrogate_Viz.jl/blob/main
 | Validate single bundle | `julia --project=. scripts/validate_grok_ozempic_bundle.jl /path/to/bundle_dir` |
 | Ingest directory tree | `julia --project=. scripts/ingest_grok_ozempic_bundles.jl <input_dir> <output_dir>` |
 
-Sources: [README.md:158-160](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:175-181](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Report Schema (high level)
 
@@ -35,7 +31,7 @@ Sources: [README.md:158-160](https://github.com/rmems/Surrogate_Viz.jl/blob/main
 | `byte_accounting_result` | `match` / `mismatch` |
 | `failures` / `warnings` | Detailed issue vectors |
 
-Sources: [README.md:162-173](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Normalized Tables
 
@@ -43,10 +39,10 @@ Sources: [README.md:162-173](https://github.com/rmems/Surrogate_Viz.jl/blob/main
 2. `metrics_table.csv`
 3. `issues_table.csv`
 
-Sources: [README.md:185-189](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), checked against the code*
+*Sources: package tip `5128175` (main; julia = "1.12")*

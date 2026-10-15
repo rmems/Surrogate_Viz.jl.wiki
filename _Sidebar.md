@@ -16,6 +16,7 @@
 - [Telemetry Schema](Telemetry-Schema)
 - [Symbolic Regression Workbench](Symbolic-Regression-Workbench)
 - [Latent Space Discovery](Latent-Space-Discovery)
+- [SAAQ Quality Discovery](SAAQ-Quality-Discovery)
 - [Paired Run Mechanics](Paired-Run-Mechanics)
 - [Full Lineup Comparison](Full-Lineup-Comparison)
 - [Routing Entropy](Routing-Entropy)
@@ -33,6 +34,5 @@
 - [CI, Docker, and Runners](CI-Docker-and-Runners)
 
 ---
-*Cubic AI Wiki*
-*Grok Build: Grok 4.5 (high)*
-*tip `1a0d559`*
+*Wiki Keeper (Grok Bot)*
+*tip `5128175`*

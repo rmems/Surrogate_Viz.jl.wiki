@@ -1,28 +1,22 @@
-<!-- Cubic wiki source=rmems/Surrogate_Viz.jl pageRef=pg-saaq-bundle-ingestion mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # SAAQ Bundle Ingestion
 
 <details>
 <summary>Relevant source files</summary>
 
-The following files were used as context for generating this wiki page:
-
-- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/README.md)
-- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/Project.toml)
-- [test/fixtures/bundles/successful_synthetic/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/test/fixtures/bundles/successful_synthetic/run_manifest.json)
-- [test/fixtures/bundles/unknown_extras/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/test/fixtures/bundles/unknown_extras/run_manifest.json)
-- [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/test/fixtures/bundles/synthetic_smokescreen/run_manifest.json)
-- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/outputs/full_lineup/full_lineup_saaq15_comparison.md)
-- [dev/Manifest.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/dev/Manifest.toml)
+- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
+- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Project.toml)
+- [test/fixtures/bundles/successful_synthetic/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/successful_synthetic/run_manifest.json)
+- [test/fixtures/bundles/unknown_extras/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/unknown_extras/run_manifest.json)
+- [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/synthetic_smokescreen/run_manifest.json)
+- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+- [dev/Manifest.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/dev/Manifest.toml)
 </details>
-
-# SAAQ Bundle Ingestion
 
 SAAQ Bundle Ingestion is a core capability of the `Surrogate_Viz.jl` workbench designed to process corinth-canal telemetry artifacts. The system enables the direct ingestion of run bundles from campaign directories, converting raw simulator outputs—including `latent_telemetry.csv` and `run_manifest.json`—into normalized DataFrames and static visual dashboards for paired-run analysis.
 
 The ingestion pipeline facilitates the transition from raw telemetry emitted by Rust-based simulators to symbolic regression discoveries and paired-run validation. It supports recursively walking directory trees to identify and process bundles containing identity, status, model information, and primary SAAQ rules.
 
-Sources: [README.md:1-10](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:128-132](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Ingestion Workflow and Architecture
 
@@ -31,21 +25,21 @@ The ingestion process follows a structured path from artifact identification to 
 ```mermaid
 flowchart TD
     A[Input Directory] --> B{Find Manifests}
-    B -- run_manifest.json --> C[load_saaq_bundle / validate_saaq_bundle]
+    B -- "run_manifest.json" --> C["load_saaq_bundle / validate_saaq_bundle"]
     C --> D[SaaqNormalizer]
     D --> E[Normalized CSVs]
     E --> F[Dashboard Builder]
     F --> G[Static HTML / Markdown]
     
-    subgraph Data Objects
-        E1[runs_table.csv]
-        E2[metrics_table.csv]
-        E3[warnings_table.csv]
+    subgraph DataObjects["Data Objects"]
+        E1["runs_table.csv"]
+        E2["metrics_table.csv"]
+        E3["warnings_table.csv"]
     end
-    E --- Data Objects
+    E --- DataObjects
 ```
 *The ingestion flow moves from raw filesystem artifacts to normalized data structures used for visualization.* 
-Sources: [README.md:139-166](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ### Core Components
 | Component | Responsibility |
@@ -56,7 +50,7 @@ Sources: [README.md:139-166](https://github.com/rmems/Surrogate_Viz.jl/blob/main
 | `SaaqNormalizer.jl` | Core logic for converting SAAQ bundles into Julia DataFrames. |
 | `src/Surrogate_Viz.jl` (`load_saaq_bundle` / `validate_saaq_bundle`) | Logic for loading and validating manifest and summary JSON files. |
 
-Sources: [README.md:105-115](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:144-156](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Data Model and Manifest Schema
 
@@ -74,11 +68,11 @@ The following fields are typically found in a successful synthetic bundle manife
 | `generated_files` | List of files included in the bundle (e.g., `latent_telemetry.csv`). | Vector{String} |
 | `ticks` | Total number of simulation steps completed. | Integer |
 
-Sources: [test/fixtures/bundles/successful_synthetic/run_manifest.json:2-36](), [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json:2-15]()
+Sources: [test/fixtures/bundles/successful_synthetic/run_manifest.json:2-36](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/successful_synthetic/run_manifest.json#L2-L36), [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json:2-15](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/synthetic_smokescreen/run_manifest.json#L2-L15)
 
 ### Handling Extensions
 The system is designed to be resilient to "unknown extras," preserving custom or experimental fields found in the manifest by capturing them as `extra_<field>` during normalization.
-Sources: [test/fixtures/bundles/unknown_extras/run_manifest.json:30-32](), [README.md:188](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [test/fixtures/bundles/unknown_extras/run_manifest.json:30-32](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/unknown_extras/run_manifest.json#L30-L32), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Normalized Outputs
 
@@ -109,7 +103,7 @@ erDiagram
     }
 ```
 *Entity relationship between the three primary normalized tables generated during ingestion.*
-Sources: [README.md:150-156](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ### Dashboard Generation
 The `build_saaq_dashboard.jl` script converts these tables into a time-stamped report directory containing:
@@ -117,7 +111,7 @@ The `build_saaq_dashboard.jl` script converts these tables into a time-stamped r
 *   `summary.md`: A markdown summary focusing on the run overview.
 *   Copies of the source normalized CSVs for traceability.
 
-Sources: [README.md:160-170](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Comparison and Validation Logic
 
@@ -132,17 +126,17 @@ When comparing runs (e.g., SAAQ 1.5 Heartbeat Comparison), the system calculates
 | **Routing Entropy** | Measure of expert selection distribution. | `outputs/full_lineup/full_lineup_saaq15_comparison.md` |
 | **Ticks Effective** | Adjusted tick count considering wraparound loops. | `test/fixtures/bundles/synthetic_smokescreen/run_manifest.json` |
 
-Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md:12-25](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md), [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json:23-25]()
+Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md), [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json:23-25](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/synthetic_smokescreen/run_manifest.json#L23-L25)
 
 ### Compute Backend Interaction
 During the processing of ingested telemetry, the system can utilize different compute backends. The `summarise_run` and `pairwise_summary` functions accept a `backend` parameter, allowing for CPU-based computation or GPU acceleration via `CUDA.jl`.
-Sources: [README.md:118-126](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [Project.toml:13-16](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Project.toml)
 
 ## Summary
 SAAQ Bundle Ingestion provides a standardized entry point for model telemetry into the `Surrogate_Viz.jl` ecosystem. By transforming directory-based artifacts into normalized tabular data, it bridges the gap between raw simulator outputs and high-level analytical dashboards, ensuring consistent handling of model metadata, telemetry schemas, and experimental metrics.
 
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), checked against the code*
+*Sources: package tip `5128175` (main; julia = "1.12")*

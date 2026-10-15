@@ -1,26 +1,20 @@
-<!-- Cubic wiki source=rmems/Surrogate_Viz.jl pageRef=pg-moe-target-models mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # MoE Target Models
 
 <details>
 <summary>Relevant source files</summary>
 
-The following files were used as context for generating this wiki page:
-
-- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/README.md)
-- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/outputs/full_lineup/full_lineup_saaq15_comparison.md)
-- [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/test/fixtures/bundles/synthetic_smokescreen/run_manifest.json)
-- [test/fixtures/bundles/successful_synthetic/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/test/fixtures/bundles/successful_synthetic/run_manifest.json)
-- [test/fixtures/grok_ozempic/warnings_only/validation.report.json](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/test/fixtures/grok_ozempic/warnings_only/validation.report.json)
-- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/Project.toml)
-- [dev/Manifest.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/dev/Manifest.toml)
+- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
+- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+- [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/synthetic_smokescreen/run_manifest.json)
+- [test/fixtures/bundles/successful_synthetic/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/successful_synthetic/run_manifest.json)
+- [test/fixtures/grok_ozempic/warnings_only/validation.report.json](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/grok_ozempic/warnings_only/validation.report.json)
+- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Project.toml)
+- [dev/Manifest.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/dev/Manifest.toml)
 </details>
-
-# MoE Target Models
 
 The `Surrogate_Viz.jl` workbench targets a specific lineup of Mixture-of-Experts (MoE) models for SAAQ telemetry analysis and symbolic regression discoveries. These models represent the active experimental surface for `corinth-canal` SAAQ telemetry, involving both real-world large language models and synthetic fixtures used for pipeline validation.
 
-Sources: [README.md:4-8](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:30-36](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Active Model Lineup
 
@@ -42,19 +36,19 @@ The following table details the primary MoE models currently supported by the wo
 | `marco_nano_base_q8_0` | Qwen3-MoE family variant |
 
 > Since #56 this table's source of truth is the code, not prose:
-> [`src/labels.jl`](https://github.com/rmems/Surrogate_Viz.jl/blob/main/src/labels.jl)
+> [`src/labels.jl`](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/labels.jl)
 > declares the roster once as `KNOWN_MODEL_SLUGS` (with `pretty_model` display
 > names); `known_model_slugs_consistent()` asserts the roster and
 > `MODEL_DISPLAY` never drift apart. See [Label Registry](Label-Registry).
 
-Sources: [README.md:38-51](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:8-12](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
 
 ### Model Environment Configuration
 
 Users can select the active model for scripts by setting the `MODEL` environment variable. For example:
-`MODEL="qwen3_moe_iq3_m" julia plot_saaq1_5_validation.jl`
+`MODEL="qwen3_moe_iq3_m" julia plot_saaq1_5_validation.jl <latent_telemetry.csv> <tick_telemetry.txt>` (both paths are required; `MODEL` only picks the output folder)
 
-Sources: [README.md:55-56](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Model Artifact Structure
 
@@ -80,7 +74,7 @@ graph TD
     ModelSlug --> SRResults[sr_results/]
 ```
 The diagram shows the hierarchical directory structure used to store model-specific telemetry and the resulting analysis artifacts.
-Sources: [README.md:81-88](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:167-172](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ### Run Manifest Specification
 
@@ -95,7 +89,7 @@ Every MoE target run includes a `run_manifest.json` which defines the model's ar
 | `checkpoint_format` | Format of the source model | `gguf` |
 | `saaq_rule` | The SAAQ rule applied to the model | `SaaqV1_5SqrtRate` |
 
-Sources: [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json:4-16](), [test/fixtures/bundles/successful_synthetic/run_manifest.json:4-16]()
+Sources: [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json:4-16](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/synthetic_smokescreen/run_manifest.json#L4-L16), [test/fixtures/bundles/successful_synthetic/run_manifest.json:4-16](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/successful_synthetic/run_manifest.json#L4-L16)
 
 ## Validation and Analysis Systems
 
@@ -126,7 +120,7 @@ classDiagram
     GrokOzempicReport *-- Issue : contains
 ```
 This diagram represents the data structure used to track integrity for large-scale MoE model weights and router configurations.
-Sources: [README.md:126-141](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [test/fixtures/grok_ozempic/warnings_only/validation.report.json:2-15]()
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [test/fixtures/grok_ozempic/warnings_only/validation.report.json:2-15](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/grok_ozempic/warnings_only/validation.report.json#L2-L15)
 
 ### Paired-Run Mechanics
 
@@ -137,16 +131,16 @@ For MoE models, comparison analysis often involves "heartbeat" paired runs (lega
 | SAAQ Delta | `saaq_delta_q_v15_target` | Measures the intensity of SAAQ intervention |
 | Routing Entropy | `routing_entropy` | Measures the distribution of expert activation |
 
-Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md:17-18](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md), [README.md:200-205](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Conclusion
 
 The MoE Target Models in `Surrogate_Viz.jl` encompass a range of architectures from OLMoE to Qwen and DeepSeek. By standardizing these models into identifiable slugs and structured telemetry bundles, the workbench enables automated ingestion, validation of router integrity through Grok-Ozempic reports, and comparative analysis of SAAQ rule performance across different model families.
 
-Sources: [README.md:38-51](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:215-225](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), checked against the code*
+*Sources: package tip `5128175` (main; julia = "1.12")*

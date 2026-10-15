@@ -61,6 +61,6 @@ buckets `best_walker` indices into `WalkerGroup(id, role, label)` with roles
 
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: `src/labels.jl` @ package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), checked against the code*
+*Sources: package tip `5128175` (main; julia = "1.12")*

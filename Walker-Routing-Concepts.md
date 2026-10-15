@@ -1,25 +1,19 @@
-<!-- Cubic wiki source=rmems/Surrogate_Viz.jl pageRef=pg-walker-routing-graph mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # Walker Routing Concepts
 
 <details>
 <summary>Relevant source files</summary>
 
-The following files were used as context for generating this wiki page:
-
-- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/README.md)
-- [Research notes/Physics_SNN.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/Research%20notes/Physics_SNN.md)
-- [Research notes/Graph_explaination.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/Research%20notes/Graph_explaination.md)
-- [Research notes/notes.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/Research%20notes/notes.md)
-- [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/test/fixtures/bundles/synthetic_smokescreen/run_manifest.json)
-- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
+- [Research notes/Physics_SNN.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/Physics_SNN.md)
+- [Research notes/Graph_explaination.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/Graph_explaination.md)
+- [Research notes/notes.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/notes.md)
+- [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/synthetic_smokescreen/run_manifest.json)
+- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
 </details>
-
-# Walker Routing Concepts
 
 Walker Routing Concepts represent a physicalist approach to Mixture-of-Experts (MoE) routing within the `Surrogate_Viz.jl` project. The "Walker" (represented as the variable $Y$) serves as a pulse of electrical energy or a "spike" that traverses a network to identify optimal pathways based on the principle of least resistance. This conceptual framework is primarily used to analyze and visualize the behavior of Spiking Neural Network (SNN) simulators, specifically in the context of `corinth-canal` telemetry.
 
-Sources: [Research notes/Graph_explaination.md:1-2](), [README.md:1-5](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [Research notes/Graph_explaination.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/Graph_explaination.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Physical Modeling and SNN Simulation
 
@@ -31,7 +25,7 @@ In this framework, routing behavior is categorized into two primary states based
 *   **Routing Collapse:** Characterized by excessively high voltage energy concentrated on a single Walker ID (e.g., ID 620). This concentration creates a "blackhole" effect, preventing the network from utilizing diverse pathways.
 *   **Attractor Discovery:** A stable state achieved through L2 normalization of voltage. This allows Walkers to explore the network naturally, settling into states of least resistance (e.g., Walker 2000) with secondary echoes in other nodes (e.g., Walkers 700 and 1450).
 
-Sources: [Research notes/Physics_SNN.md:1-8](), [Research notes/Graph_explaination.md:1-2]()
+Sources: [Research notes/Physics_SNN.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/Physics_SNN.md), [Research notes/Graph_explaination.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/Graph_explaination.md)
 
 ### Energy Flow Visualization
 The following diagram illustrates the transition from an unstable "Blackhole" state to a stable "Attractor" state:
@@ -54,7 +48,7 @@ flowchart TD
     Collapse -.->|L2 Normalization Applied| Discovery
 ```
 The diagram shows how L2 normalization prevents energy concentration and enables multi-node routing echoes.
-Sources: [Research notes/Physics_SNN.md:1-8]()
+Sources: [Research notes/Physics_SNN.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/Physics_SNN.md)
 
 ## Technical Implementation and Telemetry
 
@@ -70,7 +64,7 @@ Analysis of Walker routing relies on specific telemetry columns and metrics foun
 | **Entropy** | `routing_entropy` | Measures the distribution of routing choices across experts. |
 | **Path Tracing** | `csv_re4_path_tracing_telemetry` | Source source for hardware-level routing paths. |
 
-Sources: [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json:28-35](), [outputs/full_lineup/full_lineup_saaq15_comparison.md:12-13](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md), [README.md:110-120](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json:28-35](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/synthetic_smokescreen/run_manifest.json#L28-L35), [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ### Ingestion Pipeline
 The software architected a pipeline to transform raw Walker telemetry into analytical tables.
@@ -90,13 +84,13 @@ sequenceDiagram
     Note over SViz, Tables: Extracts Mean/Max Delta & Entropy
 ```
 The diagram outlines the data flow from the simulator through the ingestion scripts to normalized analysis tables.
-Sources: [README.md:135-150](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:1-10](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## L2 Normalization and System Adaptation
 
 Research notes indicate that L2 normalization is a critical component for hardware adaptation. Without it, the system risks entering a "lazy resting state" where the graph remains identical regardless of the input prompt. Testing has shown that changes in prompt embeddings (e.g., math logic vs. Rust syntax) result in distinct routing graphs when L2 normalization is active, confirming that the system is responding to the specific "resistance" of the input data.
 
-Sources: [Research notes/notes.md:1-10]()
+Sources: [Research notes/notes.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/notes.md)
 
 ### Comparison of Routing Behaviors
 | Feature | Legacy Condition (Off) | SAAQ 1.5 Active (On) |
@@ -105,15 +99,15 @@ Sources: [Research notes/notes.md:1-10]()
 | **Entropy** | High/Constant (e.g., 0.999) | Varies based on prompt complexity |
 | **Hardware State** | Unforced/Lazy | Adopted via L2 Normalization |
 
-Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md:15-25](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md), [Research notes/notes.md:1-10]()
+Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md), [Research notes/notes.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/notes.md)
 
 ## Conclusion
 Walker Routing Concepts provide the theoretical basis for observing how energy "spikes" navigate the MoE architecture. By applying L2 normalization to voltage potentials, the project prevents routing collapse and enables a discovery process that accurately reflects the underlying hardware telemetry and input prompt characteristics.
 
-Sources: [Research notes/Physics_SNN.md:1-8](), [Research notes/notes.md:1-12]()
+Sources: [Research notes/Physics_SNN.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/Physics_SNN.md), [Research notes/notes.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/notes.md)
 
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), checked against the code*
+*Sources: package tip `5128175` (main; julia = "1.12")*

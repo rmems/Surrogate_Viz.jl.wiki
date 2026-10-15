@@ -1,130 +1,78 @@
-<!-- Cubic wiki source=rmems/Surrogate_Viz.jl pageRef=pg-compute-backends mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # Compute Backends
 
 <details>
 <summary>Relevant source files</summary>
 
-The following files were used as context for generating this wiki page:
-
-- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/README.md)
-- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/Project.toml)
-- [dev/Manifest.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/dev/Manifest.toml)
-- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/outputs/full_lineup/full_lineup_saaq15_comparison.md)
-- [src/backend.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/src/backend.jl)
-- [ext/CUDABackendExt.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/ext/CUDABackendExt.jl)
+- [src/backend.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/backend.jl)
+- [src/kernels.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/kernels.jl)
+- [src/Surrogate_Viz.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/Surrogate_Viz.jl)
+- [ext/CUDABackendExt.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/ext/CUDABackendExt.jl)
+- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Project.toml)
 </details>
 
-# Compute Backends
+`Surrogate_Viz` selects CPU or GPU code through Julia multiple dispatch on a small type hierarchy. The CPU path is always present. The GPU path is the optional `CUDABackendExt` package extension (see [CUDA Acceleration](CUDA-Acceleration)).
 
-The `Surrogate_Viz.jl` project utilizes a compute backend abstraction layer to support both CPU and GPU-accelerated processing of telemetry data. This system allows the workbench to handle high-volume SAAQ (Spiking Adaptive Activity Quantization) telemetry and SymbolicRegression.jl (SR.jl) hall-of-fame discoveries across different hardware environments.
+## Types
 
-The architecture is designed with a core abstraction that facilitates dispatching compute-intensive tasks, such as calculating deltas per tick and pairwise summaries, to either pure-Julia CPU implementations or CUDA-backed GPU implementations.
+[src/backend.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/backend.jl) is 22 lines long:
 
-Sources: [README.md:99-105](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [src/backend.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/main/src/backend.jl)
+| Name | Kind | Role |
+|---|---|---|
+| `ComputeBackend` | abstract type | Supertype used in signatures |
+| `CPUBackend()` | concrete struct | Pure-Julia kernels in `src/kernels.jl` |
+| `CUDABackend()` | concrete struct | GPU kernels in `ext/CUDABackendExt.jl`, with a CPU fallback |
+| `has_cuda()` | function | Loads `CUDA` by its package id and returns `CUDA.functional()`. Returns `false` when CUDA is not installed (`ArgumentError`, `ErrorException` or `LoadError`); other errors are rethrown. |
 
-## Backend Architecture
+All four are exported.
 
-The backend system is built around the `ComputeBackend` abstract type. This abstraction allows the core package to remain functional in CPU-only environments while providing an optional, high-performance path for users with CUDA-capable hardware.
+## Backend-aware functions
 
-### Supported Backends
+| Function | How the backend is passed | Default |
+|---|---|---|
+| `summarise_run(df, run, delta_col, entropy_col; backend)` | keyword | `CPUBackend()` |
+| `pairwise_summary(off_df, on_df, delta_col, entropy_col; backend)` | keyword | `CPUBackend()` |
+| `compute_delta_per_tick(features, backend)` / `(timestamps, features, backend)` | positional, required | none |
+| `compute_pairwise_deltas`, `compute_run_stats` (internal, not exported) | positional | none |
+| `prepare_path_raster(ticks, walkers[, backend])` | positional, optional | `CUDABackend()` |
+| `prepare_spike_overlay(ticks, walkers[, weights][, backend])` | positional, optional | `CUDABackend()` |
+| `walker_density_bins_and_counts(best_walkers; n_bins, max_walker)` | none (always tries GPU first) | — |
 
-| Backend Type | Implementation Basis | Availability |
-| :--- | :--- | :--- |
-| `CPUBackend()` | Pure-Julia | Default; always available. |
-| `CUDABackend()` | `CUDA.jl` | Optional; requires manual installation of CUDA. |
+Note that the defaults differ: the paired-run helpers default to the CPU, and the visual kernels default to `CUDABackend()`, which falls back to the CPU with a one-time warning.
 
-Sources: [README.md:107-112](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [src/backend.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/main/src/backend.jl)
+Sources: [src/Surrogate_Viz.jl#L83-L121](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/Surrogate_Viz.jl#L83-L121), [src/kernels.jl#L1-L119](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/kernels.jl#L1-L119), [src/kernels.jl#L182-L191](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/kernels.jl#L182-L191), [src/kernels.jl#L361-L466](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/kernels.jl#L361-L466)
 
-### Logic and Dispatch Flow
-
-The system uses runtime loading and standard Julia dispatch to manage the optional CUDA dependency. If a user attempts to use `CUDABackend()` without a functional CUDA installation, the system provides a graceful fallback to the CPU implementation with a warning.
-
-### Walker-density fallback is announced (#57)
-
-`walker_density_bins_and_counts` (`src/kernels.jl`, re-exported by
-`Surrogate_Viz.jl`) picks the GPU-backed walker-density histogram only when
-CUDA is installed **and** functional; otherwise it falls back to the CPU path
-**and says so** — a `@warn` names the reason, e.g. "CUDA is not functional;
-using CPU fallback for the walker density histogram", or (CUDA present but the
-`CUDABackendExt` extension not loaded) suggests `using CUDA` to enable the GPU
-path. Before #57 the code silently fell back in some configurations, and one
-warning message disagreed with the actual selection logic.
+## Dispatch
 
 ```mermaid
-flowchart TD
-    Start[User Call] --> Input{Backend Type?}
-    Input -- CPUBackend --> CPU[Execute CPU Kernel]
-    Input -- CUDABackend --> CheckCUDA{CUDA Available?}
-    CheckCUDA -- Yes --> GPU[Execute CUDA Kernel]
-    CheckCUDA -- No --> Warning[Issue Warning]
-    Warning --> CPU
-    CPU --> End[Return Result]
-    GPU --> End
+flowchart LR
+    Caller["Caller"] -->|"CPUBackend()"| CPUK["CPU methods in src/kernels.jl"]
+    Caller -->|"CUDABackend()"| Shim["CUDABackend shim in src/kernels.jl"]
+    Shim -->|"has_cuda() and extension loaded"| Ext["ext/CUDABackendExt.jl via invokelatest"]
+    Shim -->|"otherwise, with @warn"| CPUK
 ```
-The diagram shows the dispatch logic when a compute function (e.g., `summarise_run`) is called with a specific backend parameter.
-Sources: [README.md:118-124](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [src/backend.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/main/src/backend.jl)
 
-## Key Implementation Components
+The `CUDABackend` methods always exist in the core package, so callers can pass `CUDABackend()` without loading `CUDA` first. Each method calls `Base.get_extension(@__MODULE__, :CUDABackendExt)` and uses the extension only if it is attached.
 
-### Backend Abstraction (`backend.jl`)
-This file defines the `ComputeBackend` abstract type and the `CPUBackend` concrete type. It serves as the primary interface for compute kernels. Functions such as `summarise_run`, `pairwise_summary`, and `compute_delta_per_tick` accept a `backend` keyword argument to determine the execution path.
+## Where backends are used today
 
-Sources: [README.md:114-116](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [src/backend.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/main/src/backend.jl)
+- `plot_latent_space.jl` chooses `CUDABackend()` when `has_cuda()` is true and otherwise `CPUBackend()`, then calls `prepare_path_raster`, `prepare_spike_overlay` and `walker_density_bins_and_counts`.
+- No other root script or `scripts/*.jl` entry point passes a backend. The paired-run dashboards therefore use the `CPUBackend()` default, and the SR drivers do not use the backend layer.
+- `SymbolicRegression.jl` searches run on the CPU and are not part of this abstraction.
 
-### CUDA Implementation (`ext/CUDABackendExt.jl`)
-The `ext/CUDABackendExt.jl` package extension contains implementations specifically optimized for NVIDIA GPUs. It utilizes `CUDA.jl` for memory management and kernel execution. This backend is loaded via an extension mechanism defined in `Project.toml`.
+Sources: [plot_latent_space.jl#L79-L111](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/plot_latent_space.jl#L79-L111)
 
-Sources: [Project.toml:19](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml), [ext/CUDABackendExt.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/main/ext/CUDABackendExt.jl)
+## Tests
 
-### Package Extensions
-The project uses the Julia Package Extensions mechanism to keep `CUDA` as a weak dependency. This ensures that the core `Surrogate_Viz.jl` package does not have a heavy GPU dependency by default.
+`ComputeBackend types`, `compute_delta_per_tick — CPUBackend`, `compute_delta_per_tick — with timestamps`, `pairwise_summary — CPUBackend no-regression`, `summarise_run — CPUBackend no-regression`, `CUDA path (if available)` and `CUDABackend falls back to CPU when CUDA is absent` in [test/runtests.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/runtests.jl#L511-L671).
 
-| Extension Name | Trigger Dependency | File Path |
-| :--- | :--- | :--- |
-| `CUDABackendExt` | `CUDA` | `ext/CUDABackendExt.jl` |
+## Related
 
-Sources: [Project.toml:16-19](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml), [dev/Manifest.toml:984-989](https://github.com/rmems/Surrogate_Viz.jl/blob/main/dev/Manifest.toml)
-
-## Data Flow in Telemetry Analysis
-
-Compute backends are primarily used during the ingestion and validation of SAAQ bundles. The backends process `latent_telemetry.csv` and `tick_telemetry.txt` to generate metrics like mean delta, max abs delta, and routing entropy.
-
-```mermaid
-sequenceDiagram
-    participant S as Script (e.g. plot_saaq1_5)
-    participant B as ComputeBackend
-    participant D as DataFrames
-    participant H as Hardware (CPU/GPU)
-
-    S->>D: Load Telemetry CSVs
-    S->>B: compute_delta_per_tick(data, backend)
-    activate B
-    B->>H: Dispatch Kernels
-    H-->>B: Computed Vectors
-    deactivate B
-    B-->>S: Return Results
-    S->>S: Generate Plots/Dashboards
-```
-The diagram illustrates the data flow from raw telemetry ingestion through the compute backend to final visualization artifacts.
-Sources: [README.md:144-149](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:15-20](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
-
-## Usage and Configuration
-
-Backends are selected at runtime, often influenced by environment variables or script parameters.
-
-*   **Default Behavior:** If no backend is specified, functions default to `CPUBackend()`.
-*   **Manual Selection:** Users can explicitly pass the backend: `pairwise_summary(run_a, run_b, backend=CUDABackend())`.
-*   **Environment Integration:** Scripts like `plot_saaq1_5_validation.jl` utilize the selected backend to process data for specific models like `olmoe_1b_7b_f16` or `qwen3_moe_iq3_m`.
-
-Sources: [README.md:114-116](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:46-47](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
-
-## Conclusion
-
-The Compute Backend system in `Surrogate_Viz.jl` provides a flexible and scalable way to process SAAQ telemetry. By abstracting the execution layer, the project ensures portability across standard CPU environments while allowing for significant performance gains on CUDA-enabled workstations during complex symbolic regression and latent space exploration tasks.
+- [CUDA Acceleration](CUDA-Acceleration)
+- [Paired Run Mechanics](Paired-Run-Mechanics)
+- [Latent Space Plotting](Latent-Space-Plotting)
 
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `5128175` (main; julia = "1.12")*

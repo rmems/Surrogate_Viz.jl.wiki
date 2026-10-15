@@ -1,27 +1,21 @@
-<!-- Cubic wiki source=rmems/Surrogate_Viz.jl pageRef=pg-biological-snn-model mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # Biological SNN & L2 Normalization
 
 <details>
 <summary>Relevant source files</summary>
 
-The following files were used as context for generating this wiki page:
-
-- [Research notes/notes.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/Research%20notes/notes.md)
-- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/README.md)
-- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/outputs/full_lineup/full_lineup_saaq15_comparison.md)
-- [test/fixtures/bundles/successful_synthetic/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/test/fixtures/bundles/successful_synthetic/run_manifest.json)
-- [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/test/fixtures/bundles/synthetic_smokescreen/run_manifest.json)
-- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/Project.toml)
+- [Research notes/notes.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/notes.md)
+- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
+- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+- [test/fixtures/bundles/successful_synthetic/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/successful_synthetic/run_manifest.json)
+- [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/synthetic_smokescreen/run_manifest.json)
+- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Project.toml)
 </details>
-
-# Biological SNN & L2 Normalization
 
 The Biological Spiking Neural Network (SNN) integration within `Surrogate_Viz.jl` focuses on simulating neural routing behaviors applied to Mixture-of-Experts (MoE) models. A critical component of this architecture is the application of L2 Normalization, which prevents the hardware from entering a "lazy resting state" by forcing adaptation to varying input stimuli, such as specific programming syntax or natural language prompts.
 
 This system consumes telemetry emitted by a Rust-based simulator (`corinth-canal`) to perform symbolic regression and paired-run validation. The L2 Normalization mechanism ensures that the SNN routing behaves dynamically rather than settling into a static output regardless of the input vector.
 
-Sources: [README.md:1-5](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [Research notes/notes.md:1-5]()
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [Research notes/notes.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/notes.md)
 
 ## SNN Architecture and Routing Logic
 
@@ -40,7 +34,7 @@ flowchart TD
     Telemetry --> Viz[Surrogate_Viz Analysis]
 ```
 The diagram shows the flow from input prompt to the analysis of normalized telemetry.
-Sources: [test/fixtures/bundles/successful_synthetic/run_manifest.json:20-30](), [Research notes/notes.md:1-6]()
+Sources: [test/fixtures/bundles/successful_synthetic/run_manifest.json:20-30](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/successful_synthetic/run_manifest.json#L20-L30), [Research notes/notes.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/notes.md)
 
 ### Key Manifest Configuration
 Each SNN run is defined by a `run_manifest.json` which specifies the routing parameters and model context.
@@ -52,7 +46,7 @@ Each SNN run is defined by a `run_manifest.json` which specifies the routing par
 | `routing_tensor_name` | The specific layer weight used for routing, e.g., `blk.0.ffn_gate_inp.weight`. |
 | `synapse_source` | The source of synaptic weights (real or dequantized). |
 
-Sources: [test/fixtures/bundles/successful_synthetic/run_manifest.json:7-27](), [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json:7-27]()
+Sources: [test/fixtures/bundles/successful_synthetic/run_manifest.json:7-27](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/successful_synthetic/run_manifest.json#L7-L27), [test/fixtures/bundles/synthetic_smokescreen/run_manifest.json:7-27](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/synthetic_smokescreen/run_manifest.json#L7-L27)
 
 ## L2 Normalization and Adaptation
 
@@ -75,7 +69,7 @@ sequenceDiagram
     Hardware-->>RustSim: Emit latent_telemetry.csv
 ```
 The sequence shows how L2 Normalization forces the hardware to emit unique telemetry signals based on the SNN logic.
-Sources: [Research notes/notes.md:1-5](), [outputs/full_lineup/full_lineup_saaq15_comparison.md:15-25](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+Sources: [Research notes/notes.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/notes.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
 
 ## Telemetry and Validation Metrics
 
@@ -86,7 +80,7 @@ The performance of the SNN and the effectiveness of L2 Normalization are validat
 *   **Routing Entropy:** A measure of the diversity of expert routing; values near 1.0 indicate high distribution across experts.
 *   **Latent Rows:** The number of telemetry ticks captured, often standardized to 2000 rows for comparison.
 
-Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md:10-40](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md), [README.md:105-115](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ### Cross-Model Comparison (Legacy Lineup)
 Legacy tests for the `full_lineup` campaign show the impact of these rules across various MoE families.
@@ -97,7 +91,7 @@ Legacy tests for the `full_lineup` campaign show the impact of these rules acros
 | `qwen3_moe_i1_iq3_m` | Qwen3Moe | `saaq_delta_q_v15_target` | 1.0 |
 | `llama_3_2_dark` | LlamaMoe | `saaq_delta_q_v15_target` | 1.0 |
 
-Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md:70-90](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md), [README.md:40-50](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Implementation Details
 
@@ -107,22 +101,22 @@ The `Surrogate_Viz` package provides the necessary abstractions to process these
 The `Project.toml` identifies key packages used for processing the SNN data:
 *   `CSV.jl` & `DataFrames.jl`: Ingesting and structuring telemetry.
 *   `SymbolicRegression.jl`: Discovering symbolic representations of the SNN routing logic.
-*   `CUDA.jl` (Optional): Accelerating F16/F32 kernel searches for telemetry analysis.
+*   `CUDA.jl` (optional weakdep): the `CUDABackendExt` kernels for paired-run reductions and for the walker density, path raster and spike overlay visuals (see [CUDA Acceleration](CUDA-Acceleration)).
 
-Sources: [Project.toml:5-15](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml), [README.md:80-90](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [Research notes/notes.md:1-3]()
+Sources: [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Project.toml), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [Research notes/notes.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/notes.md)
 
 ### Telemetry Processing Logic
 The ingestion scripts walk directory trees to find `run_manifest.json` and `latent_telemetry.csv`, then apply normalization logic to produce the `runs_table.csv` and `metrics_table.csv` used in dashboards.
 
-Sources: [README.md:120-135](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Conclusion
 The Biological SNN and L2 Normalization module represents a critical bridge between high-level MoE model routing and low-level hardware telemetry. By enforcing L2 constraints, the system ensures that the SNN remains responsive to specific input prompts, allowing `Surrogate_Viz.jl` to accurately map and visualize the underlying symbolic relationships of the neural simulation.
 
-Sources: [Research notes/notes.md:1-5](), [README.md:180-190](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [Research notes/notes.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/notes.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), checked against the code*
+*Sources: package tip `5128175` (main; julia = "1.12")*

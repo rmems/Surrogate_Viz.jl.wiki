@@ -1,20 +1,16 @@
-<!-- Cubic wiki source=rmems/Surrogate_Viz.jl pageRef=pg-saaq-validation-cli mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # SAAQ Validation CLI
 
 <details>
 <summary>Relevant source files</summary>
 
-- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/README.md)
-- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/Project.toml)
-- [test/fixtures/bundles/successful_synthetic/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/test/fixtures/bundles/successful_synthetic/run_manifest.json)
+- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
+- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Project.toml)
+- [test/fixtures/bundles/successful_synthetic/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/successful_synthetic/run_manifest.json)
 </details>
-
-# SAAQ Validation CLI
 
 The SAAQ Validation CLI validates and ingests telemetry run bundles emitted by the `corinth-canal` Rust simulator before Symbolic Regression discoveries or paired-run dashboards.
 
-Sources: [README.md:1-12](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:144-148](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Core Commands
 
@@ -24,7 +20,7 @@ Sources: [README.md:1-12](https://github.com/rmems/Surrogate_Viz.jl/blob/main/RE
 | `julia --project=. scripts/ingest_saaq_bundles.jl <in> <out>` | Batch-ingest directory tree to CSVs |
 | `julia --project=. scripts/build_saaq_dashboard.jl <in> <out>` | Build static HTML dashboard + Markdown summary |
 
-Sources: [README.md:20-27](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:151-163](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Bundle Architecture
 
@@ -33,7 +29,7 @@ Required files:
 - `summary.json` — ticks, timing, determinism
 - Optional: `tick_telemetry.txt`, `latent_telemetry.csv`
 
-Sources: [README.md:132-143](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Ingestion Output
 
@@ -41,10 +37,10 @@ Sources: [README.md:132-143](https://github.com/rmems/Surrogate_Viz.jl/blob/main
 2. **metrics_table.csv** — long-format metrics
 3. **warnings_table.csv** — non-fatal issues
 
-Sources: [README.md:159-163](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), checked against the code*
+*Sources: package tip `5128175` (main; julia = "1.12")*

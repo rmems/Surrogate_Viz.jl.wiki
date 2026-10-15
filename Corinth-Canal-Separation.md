@@ -1,26 +1,20 @@
-<!-- Cubic wiki source=rmems/Surrogate_Viz.jl pageRef=pg-corinth-canal-separation mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # Corinth-Canal Separation
 
 <details>
 <summary>Relevant source files</summary>
 
-The following files were used as context for generating this wiki page:
-
-- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/README.md)
-- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/outputs/full_lineup/full_lineup_saaq15_comparison.md)
-- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/Project.toml)
-- [dev/Manifest.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/dev/Manifest.toml)
-- [src/Surrogate_Viz.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/src/Surrogate_Viz.jl) (Derived from [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md) project structure)
-- [import_corinth_runs.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/import_corinth_runs.jl)
+- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
+- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Project.toml)
+- [dev/Manifest.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/dev/Manifest.toml)
+- [src/Surrogate_Viz.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/Surrogate_Viz.jl) (Derived from [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md) project structure)
+- [import_corinth_runs.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/import_corinth_runs.jl)
 </details>
-
-# Corinth-Canal Separation
 
 Corinth-Canal Separation refers to the strict architectural boundary between the `corinth-canal` repository (the data producer) and `Surrogate_Viz.jl` (the data consumer). `corinth-canal` manages the Rust-based SNN simulator, SAAQ rules, and telemetry emission, while `Surrogate_Viz.jl` serves as a Julia-based workbench for symbolic regression and visualization of that telemetry.
 
 The relationship is defined by a one-way data flow where simulator outputs land in specific `data/` directories in the visualization repo. The separation ensures that simulator code and raw emission logic are not modified or committed from the visualization side, maintaining a clean interface between the simulation engine and the analytical tools.
-Sources: [README.md:1-10](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:204-215](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Architectural Ownership
 
@@ -37,7 +31,7 @@ The project maintains a clear division of responsibilities to avoid coupling bet
 | Plots / dashboards / exploratory notes | `Surrogate_Viz.jl` |
 | `pareto_front.csv` + PNG artifacts | `Surrogate_Viz.jl/outputs/` |
 
-Sources: [README.md:204-212](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ### Data Flow Model
 
@@ -66,7 +60,7 @@ flowchart TD
 ```
 
 The diagram illustrates the flow from Rust-based telemetry emission to the Julia-based analysis environment.
-Sources: [README.md:204-215](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:225-235](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Data Ingestion and Normalization
 
@@ -78,7 +72,7 @@ A standard run bundle imported from `corinth-canal` contains specific metadata a
 *   `summary.json`: Contains metrics such as ticks completed, latent rows, and timing.
 *   `latent_telemetry.csv`: The primary data source for analysis (e.g., `saaq_delta_q_v15_target` and `routing_entropy`).
 
-Sources: [README.md:104-112](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:10-18](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
 
 ### Normalization Process
 The normalization logic (located in `src/normalizers/`) converts these bundles into three primary CSV tables for the dashboard:
@@ -86,7 +80,7 @@ The normalization logic (located in `src/normalizers/`) converts these bundles i
 2.  **metrics_table.csv**: Numerical values and categories.
 3.  **warnings_table.csv**: Error and severity tracking.
 
-Sources: [README.md:79-82](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:120-125](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Import Mechanics
 
@@ -96,7 +90,7 @@ The bridge between the two repositories is managed by `import_corinth_runs.jl`. 
 *   **Fallback to Copies**: If symlinks are unavailable, the script performs a full copy.
 *   **Deterministic Paths**: Runs are organized by `<model>/<telemetry_source>/<condition>/<run_id>/`.
 
-Sources: [README.md:225-235](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Integration Status and Fixtures
 
@@ -105,7 +99,7 @@ As of the current build, the integration is in a transitional phase:
 *   **Slug Management**: Active model experimentation targets specific slugs (e.g., `olmoe_1b_7b_f16`, `deepseek_coder_v2_lite_q6_k_l`) listed in `selected_runs.toml`.
 *   **Environment Configuration**: The active model for analytical scripts is selected via the `MODEL` environment variable.
 
-Sources: [README.md:5-9](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:25-40](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Conclusion
 
@@ -113,6 +107,6 @@ The separation between `corinth-canal` and `Surrogate_Viz.jl` provides a modular
 
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), checked against the code*
+*Sources: package tip `5128175` (main; julia = "1.12")*

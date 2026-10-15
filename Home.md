@@ -1,86 +1,51 @@
+![Surrogate_Viz.jl banner](images/banner.jpg)
+
 # Surrogate_Viz.jl
 
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/Surrogate_Viz.jl?branch=main)
 
-Julia-based SymbolicRegression + visualization workbench for corinth-canal SAAQ telemetry. Ingests SAAQ / grok-ozempic bundles, normalizes to CSV, and builds validation dashboards.
+Julia workbench for **SymbolicRegression and visualisation of corinth-canal SAAQ telemetry**. It ingests SAAQ and grok-ozempic bundles, normalises them to CSV tables, builds dashboards, renders walker-routing PNGs (with optional CUDA kernels), and runs three SR drivers.
 
 | | |
 |--|--|
-| **Tip (main)** | `1a0d559` |
+| **Tip (main)** | `5128175` |
+| **Package** | `Surrogate_Viz` (uuid `0e7d9c34-…`). `Project.toml` has **no `version` field**. |
+| **Julia** | `julia = "1.12"`; CI uses `"1.12"`, and the GPU container uses 1.12.0 |
+| **CUDA** | optional weakdep (`CUDA = "6.1"`) → `ext/CUDABackendExt.jl` |
 | **Repo** | https://github.com/rmems/Surrogate_Viz.jl |
-| **Live wiki** | https://github.com/rmems/Surrogate_Viz.jl/wiki |
-| **Cubic AI Wiki** | https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl |
-| **Related** | [corinth-canal](https://github.com/rmems/corinth-canal) |
+| **Related** | [corinth-canal](https://github.com/rmems/corinth-canal), [grok-ozempic](https://github.com/rmems/grok-ozempic) |
 
-## Attribution
+## What changed since `1a0d559`
 
-- **Maintained by:** Grok Build: Grok 4.5 (high)
-- **Primary outline source:** Cubic AI Wiki — mirrored into this GitHub wiki
-- **Package source of truth:** https://github.com/rmems/Surrogate_Viz.jl @ `1a0d559`
-
-## Start Here
-
-| Page | Description |
-|------|-------------|
-| [Overview](Overview) | Short hub map |
-| [Getting Started](Getting-Started) | Cubic `pg-home` |
-| [Project Structure](Project-Structure) | Cubic `pg-project-structure` |
-| [Corinth-Canal Separation](Corinth-Canal-Separation) | Cubic `pg-corinth-canal-separation` |
-| [Architecture Overview](Architecture-Overview) | Cubic `pg-architecture-overview` |
-| [Compute Backends](Compute-Backends) | Cubic `pg-compute-backends` |
-| [CUDA Acceleration](CUDA-Acceleration) | Cubic `pg-cuda-kernels` |
-| [SAAQ Bundle Ingestion](SAAQ-Bundle-Ingestion) | Cubic `pg-saaq-bundle-ingestion` |
-| [Grok-Ozempic Bundle Ingestion](Grok-Ozempic-Bundle-Ingestion) | Cubic `pg-grok-ozempic-ingestion` |
-| [Data Normalization to CSV](Data-Normalization-to-CSV) | Cubic `pg-data-normalization` |
-| [Importing Corinth Runs](Importing-Corinth-Runs) | Cubic `pg-importing-corinth-runs` |
-
-## All pages
-
-- [Getting Started](Getting-Started)
-- [Project Structure](Project-Structure)
-- [Corinth-Canal Separation](Corinth-Canal-Separation)
-- [Architecture Overview](Architecture-Overview)
-- [Compute Backends](Compute-Backends)
-- [CUDA Acceleration](CUDA-Acceleration)
-- [SAAQ Bundle Ingestion](SAAQ-Bundle-Ingestion)
-- [Grok-Ozempic Bundle Ingestion](Grok-Ozempic-Bundle-Ingestion)
-- [Data Normalization to CSV](Data-Normalization-to-CSV)
-- [Importing Corinth Runs](Importing-Corinth-Runs)
-- [Telemetry Schema](Telemetry-Schema)
-- [Symbolic Regression Workbench](Symbolic-Regression-Workbench)
-- [Latent Space Discovery](Latent-Space-Discovery)
-- [Paired Run Mechanics](Paired-Run-Mechanics)
-- [Full Lineup Comparison](Full-Lineup-Comparison)
-- [Routing Entropy](Routing-Entropy)
-- [Biological SNN & L2 Normalization](Biological-SNN-and-L2-Normalization)
-- [Walker Routing Concepts](Walker-Routing-Concepts)
-- [MoE Target Models](MoE-Target-Models)
-- [Static HTML Dashboards](Static-HTML-Dashboards)
-- [SAAQ 1.5 Validation Dashboard](SAAQ-15-Validation-Dashboard)
-- [Latent Space Plotting](Latent-Space-Plotting)
-- [SAAQ Validation CLI](SAAQ-Validation-CLI)
-- [Grok-Ozempic CLI](Grok-Ozempic-CLI)
-- [Test Suite Overview](Test-Suite-Overview)
-- [Troubleshooting & Fixes](Troubleshooting-and-Fixes)
-- [Label Registry](Label-Registry) *(new, #56)*
-- [CI, Docker, and Runners](CI-Docker-and-Runners) *(new)*
+- **#63 `ea6b086`: CUDA path raster and spike overlay.** Adds `prepare_path_raster`, `prepare_spike_overlay` and `is_finite_visual` (exported), with CPU kernels in `src/kernels.jl` and `raster2d_kernel!` / `spike2d_kernel!` in the extension. `plot_latent_space.jl` now draws a three-panel PNG and takes an optional latent CSV for a firing-rate overlay. The `cuda-visuals` CI job asserts all three kernels. See [CUDA Acceleration](CUDA-Acceleration) and [Latent Space Plotting](Latent-Space-Plotting).
+- **#64 `5128175`: `SAAQ_quality_discovery.jl`.** SR against a measured `reconstruction_cosine` target from the grok-ozempic τ sweep, which avoids the latent script's circular fit. See [SAAQ Quality Discovery](SAAQ-Quality-Discovery).
 
 ## Quick start
 
 ```bash
 julia --project=. -e 'using Pkg; Pkg.instantiate()'
 julia --project=. -e 'using Pkg; Pkg.test()'
+julia plot_latent_space.jl data/math_logic_tick_telemetry.txt map_olmoe_math_logic.png
 ```
 
-## Sources
+## Pages
 
-- Package: https://github.com/rmems/Surrogate_Viz.jl @ `1a0d559`
-- Cubic AI Wiki: https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl
-- Mirrored by: Grok Build: Grok 4.5 (high)
+**Start:** [Overview](Overview) · [Getting Started](Getting-Started) · [Project Structure](Project-Structure) · [Architecture Overview](Architecture-Overview) · [Corinth-Canal Separation](Corinth-Canal-Separation)
 
+**Compute:** [Compute Backends](Compute-Backends) · [CUDA Acceleration](CUDA-Acceleration)
+
+**Data:** [SAAQ Bundle Ingestion](SAAQ-Bundle-Ingestion) · [Grok-Ozempic Bundle Ingestion](Grok-Ozempic-Bundle-Ingestion) · [Data Normalization to CSV](Data-Normalization-to-CSV) · [Importing Corinth Runs](Importing-Corinth-Runs) · [Telemetry Schema](Telemetry-Schema)
+
+**Discovery:** [Symbolic Regression Workbench](Symbolic-Regression-Workbench) · [Latent Space Discovery](Latent-Space-Discovery) · [SAAQ Quality Discovery](SAAQ-Quality-Discovery)
+
+**Analysis and dashboards:** [Paired Run Mechanics](Paired-Run-Mechanics) · [Full Lineup Comparison](Full-Lineup-Comparison) · [Static HTML Dashboards](Static-HTML-Dashboards) · [SAAQ 1.5 Validation Dashboard](SAAQ-15-Validation-Dashboard) · [Latent Space Plotting](Latent-Space-Plotting)
+
+**Concepts:** [Routing Entropy](Routing-Entropy) · [Biological SNN & L2 Normalization](Biological-SNN-and-L2-Normalization) · [Walker Routing Concepts](Walker-Routing-Concepts) · [MoE Target Models](MoE-Target-Models) · [Label Registry](Label-Registry)
+
+**CLIs and operations:** [SAAQ Validation CLI](SAAQ-Validation-CLI) · [Grok-Ozempic CLI](Grok-Ozempic-CLI) · [Test Suite Overview](Test-Suite-Overview) · [CI, Docker, and Runners](CI-Docker-and-Runners) · [Troubleshooting & Fixes](Troubleshooting-and-Fixes)
 
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `5128175` (main; no version in Project.toml; julia = "1.12")*

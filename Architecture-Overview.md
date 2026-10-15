@@ -1,137 +1,86 @@
-<!-- Cubic wiki source=rmems/Surrogate_Viz.jl pageRef=pg-architecture-overview mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # Architecture Overview
 
 <details>
 <summary>Relevant source files</summary>
 
-The following files were used as context for generating this wiki page:
-
-- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/README.md)
-- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/Project.toml)
-- [dev/Manifest.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/dev/Manifest.toml)
-- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/outputs/full_lineup/full_lineup_saaq15_comparison.md)
-- [test/fixtures/grok_ozempic/warnings_only/validation.report.json](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/test/fixtures/grok_ozempic/warnings_only/validation.report.json)
-
+- [src/Surrogate_Viz.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/Surrogate_Viz.jl)
+- [src/kernels.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/kernels.jl)
+- [src/grok_ozempic.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/grok_ozempic.jl)
+- [src/normalizers/SaaqNormalizer.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/normalizers/SaaqNormalizer.jl)
+- [src/normalizers/GrokOzempicNormalizer.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/normalizers/GrokOzempicNormalizer.jl)
+- [ext/CUDABackendExt.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/ext/CUDABackendExt.jl)
+- [import_corinth_runs.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/import_corinth_runs.jl)
+- [test/fixtures/grok_ozempic/warnings_only/validation.report.json](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/grok_ozempic/warnings_only/validation.report.json)
 </details>
 
-# Architecture Overview
+`Surrogate_Viz.jl` analyses artifacts that other repos produce: corinth-canal SAAQ runs and grok-ozempic validation reports. Data flows one way. Artifacts are imported or ingested, normalised into tables, then turned into dashboards and SR results under `outputs/`. Nothing is written back to the producing repos.
 
-Surrogate_Viz.jl is a Julia-based workbench designed for the analysis, discovery, and visualization of telemetry data emitted by the `corinth-canal` Rust simulator. The system primarily focuses on performing Symbolic Regression (via `SymbolicRegression.jl`) on SAAQ (Spiking Adaptive Activity Quantization) telemetry and generating comparative validation dashboards for Mixture-of-Experts (MoE) models.
-
-Sources: [README.md:1-10](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [Project.toml:11-20](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml)
-
-## Data Ingestion and Normalization
-
-The system utilizes a specialized ingestion pipeline to transform raw simulator outputs into normalized DataFrames. It supports two primary data formats: SAAQ run bundles and Grok-Ozempic validation reports.
-
-### SAAQ Bundle Pipeline
-SAAQ bundles consist of `run_manifest.json` and `summary.json` files along with telemetry CSVs. The `SaaqNormalizer` processes these bundles to create a relational set of tables:
-*   **runs_table.csv**: Identity and configuration of the run.
-*   **metrics_table.csv**: Key performance indicators and telemetry summaries.
-*   **warnings_table.csv**: Pipeline-specific warnings and severity levels.
-
-Sources: [README.md:126-150](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
-
-### Grok-Ozempic Pipeline
-Grok-Ozempic ingestion focuses on tensor validation reports. The `GrokOzempicNormalizer` parses JSON reports to verify byte accounting, checksum coverage, and router violations.
-
-| Field | Data Type | Description |
-|---|---|---|
-| `status` | String | PASS/FAIL status of the validation |
-| `source_total_bytes` | Int64 | Total size of source tensors |
-| `router_count` | Int64 | Number of routers analyzed |
-| `failures` | Vector | Detailed failure entries |
-
-Sources: [README.md:185-210](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [test/fixtures/grok_ozempic/warnings_only/validation.report.json]()
-
-## Compute Backend Abstraction
-
-Surrogate_Viz implements a backend abstraction layer allowing the system to toggle between CPU and GPU compute paths. This is managed through the `ComputeBackend` type system.
+## System map
 
 ```mermaid
 flowchart TD
-    subgraph App[Surrogate_Viz Logic]
-        SR[Symbolic Regression]
-        VAL[Validation Scripts]
-    end
-    
-    App --> B_SELECT{Backend Dispatch}
-    
-    subgraph Backends[Compute Backends]
-        CPU[CPUBackend]
-        GPU[CUDABackend]
-    end
-    
-    B_SELECT -->|Default| CPU
-    B_SELECT -->|Optional| GPU
-    
-    subgraph Hardware
-        JULIA[Julia Runtime]
-        CUDA[CUDA.jl / GPU]
-    end
-    
-    CPU --> JULIA
-    GPU -->|Fallback| CPU
-    GPU --> CUDA
+    CC["corinth-canal run artifacts"] -->|"import_corinth_runs.jl"| Runs["data/corinth_runs/ + imported_runs_index.csv"]
+    CC -->|"bundle dirs"| SaaqB["SAAQ bundles: run_manifest.json, summary.json"]
+    GO["grok-ozempic validation.report.json"] --> GoB["grok-ozempic bundles"]
+    QS["grok-ozempic tau-sweep quality CSV"] --> QD["SAAQ_quality_discovery.jl"]
+    Tick["data/*_tick_telemetry.txt"] --> PLS["plot_latent_space.jl"]
+
+    SaaqB -->|"load_saaq_bundle"| SN["SaaqNormalizer"]
+    GoB -->|"load_grok_ozempic_bundle"| GN["GrokOzempicNormalizer"]
+    SN --> Tables["runs / metrics / warnings tables"]
+    GN --> Tables
+    Tables -->|"scripts/ingest_*.jl"| CSVs["CSV files in an output dir"]
+
+    Runs --> LD["SAAQ_latent_discovery.jl"]
+    Runs --> Paired["plot_saaq1_5_validation.jl, compare_*.jl"]
+    Paired -->|"summarise_run, pairwise_summary"| Dash["outputs/model/dashboards, outputs/full_lineup"]
+    CSVs --> HTML["scripts/build_saaq_dashboard.jl normalized_dir report_dir"]
+    HTML --> HtmlOut["static HTML dashboard"]
+
+    LD --> SR["SymbolicRegression.jl"]
+    QD --> SR
+    SR --> SRout["outputs/model/sr_results, outputs/quality_discovery"]
+
+    PLS -->|"prepare_path_raster, prepare_spike_overlay, walker density"| Disp{"CUDABackend usable?"}
+    Disp -->|"yes"| Ext["ext/CUDABackendExt.jl"]
+    Disp -->|"no"| CPU["src/kernels.jl CPU kernels"]
+    Ext --> PNG["3-panel PNG"]
+    CPU --> PNG
 ```
-The diagram shows the dispatch logic where `CUDABackend` is an optional dependency that defaults to `CPUBackend` if CUDA is unavailable.
 
-Sources: [README.md:103-124](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [Project.toml:22-26](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml)
+## Layers
 
-## Analysis and Symbolic Regression
+| Layer | Code | Notes |
+|---|---|---|
+| Import contract | `IMPORT_ROOT`, `validate_path_component`, `imported_latent_path`, `load_latent_df` in `src/Surrogate_Viz.jl`; `import_corinth_runs.jl` | Every path component is validated, and traversal is rejected (tested) |
+| Bundle models | `RunStatus` (`real`, `synthetic`, `skipped`, `failed`), `RunManifest`, `RunMetrics`, `RunWarning`, `SaaqBundle`, `load_saaq_bundle`, `validate_saaq_bundle`; `GrokOzempicReport` and friends in `src/grok_ozempic.jl` | Unknown manifest keys are kept in `extra` |
+| Provenance | `telemetry_provenance`, `is_measured_telemetry` | Classifies the `telemetry_source` string. #53 made it independent of `run_status`. See [Telemetry Schema](Telemetry-Schema). |
+| Normalisers | `SaaqNormalizer`, `GrokOzempicNormalizer` | Produce the `runs`, `metrics` and `warnings` tables. Since #62, bundles that fail to load are reported instead of skipped. |
+| Paired-run statistics | `detect_delta_column`, `maybe_entropy_column`, `summarise_run`, `pairwise_summary`, `fmt` | Backend keyword, default `CPUBackend()` |
+| Compute backends | `src/backend.jl`, `src/kernels.jl`, `ext/CUDABackendExt.jl` | See [Compute Backends](Compute-Backends) and [CUDA Acceleration](CUDA-Acceleration) |
+| Labels | `src/labels.jl` | `pretty_*`, `KNOWN_MODEL_SLUGS`, `classify_walkers`; see [Label Registry](Label-Registry) |
+| SR drivers | `SAAQ_discovery.jl`, `SAAQ_latent_discovery.jl`, `SAAQ_quality_discovery.jl` | Standalone scripts; see [Symbolic Regression Workbench](Symbolic-Regression-Workbench) |
 
-The core analytical purpose of the project is to run Symbolic Regression over latent telemetry to discover governing equations for neural behavior.
+## Grok-Ozempic report fields
 
-### Latent Discovery Flow
-1.  **Ingestion**: `import_corinth_runs.jl` pulls telemetry from `corinth-canal`.
-2.  **Discovery**: `SAAQ_latent_discovery.jl` executes `SymbolicRegression.jl` over population-level latent telemetry (per-timestep population aggregates imported from `corinth-canal` runs; CUDA kernels run on the RTX 5080).
-3.  **Visualization**: Dashboard scripts (e.g., `plot_saaq1_5_validation.jl`) generate PNG artifacts and Markdown reports.
+`GrokOzempicReport` (`src/grok_ozempic.jl`) fields: `status` (default `"UNKNOWN"`), `source_tensor_count`, `artifact_tensor_count`, `router_count`, `protected_router_violations`, `protected_norm_violations`, `expert_association_count`, `unknown_unresolved_warning_count`, `checksum_coverage`, `source_total_bytes`, `artifact_total_bytes`, `byte_accounting_result`, `failures`, `warnings`, `extra`. Failures and warnings each have `category`, `tensor` (which may be `nothing`) and `message`. See [Grok-Ozempic Bundle Ingestion](Grok-Ozempic-Bundle-Ingestion).
 
-Sources: [README.md:70-101](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:1-20](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+Sources: [src/grok_ozempic.jl#L1-L34](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/grok_ozempic.jl#L1-L34)
 
-## Project Dependency Structure
+## Dependencies
 
-The project relies on a strictly defined set of Julia packages to manage data frames, JSON parsing, and symbolic regression.
-
-| Dependency | Purpose |
+| Package | Use |
 |---|---|
-| `SymbolicRegression` | Equation discovery from telemetry data |
-| `DataFrames` | In-memory table manipulation |
-| `Plots` | Generation of validation dashboards and PNG artifacts |
-| `CSV` | Reading/Writing normalized telemetry tables |
-| `CUDA` | (Optional) GPU acceleration for compute kernels |
+| `SymbolicRegression` (1.13.2) | SR drivers |
+| `DataFrames` (1.6), `CSV` (0.10.16) | Tables |
+| `Plots` (1.41) | PNG dashboards (GR, headless via `GKSwstype=100`) |
+| `JSON` (1.6.0), `TOML` | Manifests, reports, `selected_runs.toml` |
+| `CUDA` (6.1, weakdep) | `CUDABackendExt` only |
 
-Sources: [Project.toml:4-15](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml), [dev/Manifest.toml:22000-22020](https://github.com/rmems/Surrogate_Viz.jl/blob/main/dev/Manifest.toml)
-
-## Comparison and Validation Dashboard
-
-The system generates paired-run validation reports, comparing `heartbeat_off` (control) vs `heartbeat_on` (treatment) conditions across different MoE models.
-
-```mermaid
-sequenceDiagram
-    participant S as Script (compare_saaq1_5)
-    participant D as Data Directory
-    participant P as Plotting Engine
-    participant O as Output (Markdown/PNG)
-    
-    S->>D: Load baseline run (off)
-    S->>D: Load treatment run (on)
-    D-->>S: Return telemetry DataFrames
-    S->>S: Compute Delta (on - off)
-    S->>P: Generate comparison plots
-    P-->>S: PNG Images
-    S->>O: Write MD summary + PNG links
-```
-The sequence diagram illustrates the workflow for generating legacy paired-run analysis reports.
-
-Sources: [README.md:225-245](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:25-50](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
-
-## Summary
-Surrogate_Viz.jl serves as the analytical bridge for `corinth-canal` telemetry. It architecture decouples data production (Rust simulator) from data analysis (Julia/Symbolic Regression), providing a normalized ingestion layer, a flexible compute backend, and automated visualization tools for monitoring MoE model behavior under various SAAQ rules.
+Sources: [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Project.toml)
 
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `5128175` (main; julia = "1.12")*

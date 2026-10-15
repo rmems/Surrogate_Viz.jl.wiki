@@ -1,27 +1,21 @@
-<!-- Cubic wiki source=rmems/Surrogate_Viz.jl pageRef=pg-static-html-dashboards mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # Static HTML Dashboards
 
 <details>
 <summary>Relevant source files</summary>
 
-The following files were used as context for generating this wiki page:
-
-- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/README.md)
-- [scripts/Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/scripts/Project.toml)
-- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/Project.toml)
-- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/outputs/full_lineup/full_lineup_saaq15_comparison.md)
-- [dev/Manifest.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/dev/Manifest.toml)
+- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
+- [scripts/Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/scripts/Project.toml)
+- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Project.toml)
+- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+- [dev/Manifest.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/dev/Manifest.toml)
 
 </details>
-
-# Static HTML Dashboards
 
 Static HTML Dashboards in `Surrogate_Viz.jl` serve as the primary visualization layer for validating Mixture-of-Experts (MoE) target models and SAAQ (Spiking Adaptive Activity Quantization) telemetry. These dashboards aggregate data from normalized CSV tables—generated from raw simulator outputs—into compact, human-readable formats including tables, metrics summaries, and paired-run comparison plots.
 
 The dashboard system is designed to consume telemetry emitted by the Rust-based `corinth-canal` simulator, specifically focusing on paired-run validation where "baseline" and "treatment" conditions (or different prompt profiles) are compared. The output is a portable set of assets including HTML files, Markdown summaries, and supporting CSV data, localized by date and model slug.
 
-Sources: [README.md:3-8](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:144-152](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Dashboard Generation Pipeline
 
@@ -41,7 +35,7 @@ flowchart TD
     end
 ```
 *This diagram illustrates the flow from raw telemetry fixtures to final static dashboard assets.* 
-Sources: [README.md:112-164](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ### Data Ingestion and Normalization
 Dashboards are not built directly from raw JSON/CSV telemetry. Instead, the `scripts/ingest_saaq_bundles.jl` script crawls a directory tree to find `run_manifest.json` files and converts them into a normalized schema. This schema consists of three core tables that the dashboard builder requires:
@@ -52,7 +46,7 @@ Dashboards are not built directly from raw JSON/CSV telemetry. Instead, the `scr
 | `metrics_table.csv` | Numerical performance data. | `run_id`, `metric_name`, `value`, `category` |
 | `warnings_table.csv` | Logged issues during simulation. | `run_id`, `severity`, `message` |
 
-Sources: [README.md:144-152](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Component Architecture
 
@@ -78,7 +72,7 @@ classDiagram
     DashboardBuilder ..> CSV : consumes
 ```
 *Relationships between the builder scripts and the core Julia libraries.*
-Sources: [Project.toml:5-15](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml), [scripts/Project.toml:3-7](https://github.com/rmems/Surrogate_Viz.jl/blob/main/scripts/Project.toml)
+Sources: [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Project.toml), [scripts/Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/scripts/Project.toml)
 
 ### Asset Structure
 When `scripts/build_saaq_dashboard.jl` is executed, it produces a timestamped directory structure:
@@ -86,7 +80,7 @@ When `scripts/build_saaq_dashboard.jl` is executed, it produces a timestamped di
 2.  **summary.md**: A Markdown version of the run overview.
 3.  **Data Copies**: Local copies of the `runs`, `metrics`, and `warnings` CSVs to ensure the report is self-contained.
 
-Sources: [README.md:158-164](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Validation and Paired-Run Analysis
 
@@ -101,7 +95,7 @@ Dashboards summarize metrics such as Mean Delta, Max Delta, and Routing Entropy.
 | **Max Abs Delta** | Precision Loss | `max(abs(on - off))` |
 | **Routing Entropy** | Model Stability | Measured per tick/row |
 
-Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md:16-25](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md), [README.md:104-110](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ### Visual Artifacts
 Dashboards embed PNG plots generated for specific models (e.g., `olmoe_baseline`, `qwen3_moe_iq3_m`). These plots typically visualize the delta per tick or routing behavior changes between paired runs.
@@ -119,7 +113,7 @@ sequenceDiagram
     S->>O: Inject tables & <img> tags
 ```
 *Sequence of events during the generation of visual dashboard components.*
-Sources: [README.md:158-164](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:31](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md), [README.md:231-236](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Execution Commands
 
@@ -132,12 +126,12 @@ julia --project=. scripts/build_saaq_dashboard.jl /tmp/saaq_normalized/ /tmp/rep
 # Comparison reports for legacy lineups
 julia --project=. compare_full_lineup_saaq1_5.jl
 ```
-Sources: [README.md:154-156](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:209-212](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 Static HTML Dashboards provide a standardized interface for developers to verify that SAAQ rule implementations and Mixture-of-Experts model integrations remain within expected telemetry bounds. By decoupling the simulation (Rust) from the visualization (Julia), the system maintains a high-performance compute pipeline while leveraging Julia's rich plotting ecosystem for reporting.
 
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), checked against the code*
+*Sources: package tip `5128175` (main; julia = "1.12")*

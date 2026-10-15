@@ -1,16 +1,12 @@
-<!-- Cubic wiki source=rmems/Surrogate_Viz.jl pageRef=pg-troubleshooting mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # Troubleshooting & Fixes
 
 <details>
 <summary>Relevant source files</summary>
 
-- [test/fixtures/bundles/failed_run/summary.json](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/test/fixtures/bundles/failed_run/summary.json)
-- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/README.md)
-- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/Project.toml)
+- [test/fixtures/bundles/failed_run/summary.json](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/failed_run/summary.json)
+- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
+- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Project.toml)
 </details>
-
-# Troubleshooting & Fixes
 
 Identify failures in the SAAQ telemetry pipeline, resolve ingestion errors, and manage compute backend fallbacks.
 
@@ -25,7 +21,7 @@ Inspect `summary.json` in the bundle:
 | `stacktrace` | Trace at failure |
 | `ticks_completed` | Ticks before failure |
 
-Sources: [test/fixtures/bundles/failed_run/summary.json:1-10]()
+Sources: [test/fixtures/bundles/failed_run/summary.json:1-10](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/failed_run/summary.json#L1-L10)
 
 ## Validation Exit Codes
 
@@ -34,13 +30,13 @@ Sources: [test/fixtures/bundles/failed_run/summary.json:1-10]()
 | `validate_saaq_bundle.jl` | Valid | Errors |
 | `validate_grok_ozempic_bundle.jl` | Valid | Errors |
 
-Sources: [README.md:154-156](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:182-184](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Compute Backend Fallbacks
 
 If `CUDABackend()` is unavailable, the system warns and falls back to `CPUBackend`.
 
-Sources: [README.md:120-138](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ### Walker-density fallback is announced (#57)
 
@@ -49,6 +45,8 @@ functional; otherwise it falls back to CPU **with a `@warn` naming the reason**
 (CUDA not functional, or `CUDABackendExt` not loaded — in which case `using
 CUDA` is suggested). If you see that warning, check the CUDA installation or
 `using CUDA` first.
+
+The same two warnings, worded the same way, apply to `prepare_path_raster` and `prepare_spike_overlay` ("… for the path raster" / "… for the spike overlay", #63). Each warning is logged once per session (`maxlog = 1`). The paired-run reductions (`compute_run_stats`, `compute_pairwise_deltas`, `compute_delta_per_tick`) use one message for both cases: "CUDABackend requested but CUDA unavailable; using CPUBackend". To skip the warning on purpose, pass `CPUBackend()` to the visual kernels.
 
 ## Bundle load failures
 
@@ -64,10 +62,10 @@ CUDA` is suggested). If you see that warning, check the CUDA installation or
 ```bash
 julia --project=. -e 'using Pkg; Pkg.instantiate()'
 ```
-Sources: [README.md:14-15](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), checked against the code*
+*Sources: package tip `5128175` (main; julia = "1.12")*

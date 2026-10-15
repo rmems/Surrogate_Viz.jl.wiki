@@ -1,26 +1,20 @@
-<!-- Cubic wiki source=rmems/Surrogate_Viz.jl pageRef=pg-routing-entropy mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # Routing Entropy
 
 <details>
 <summary>Relevant source files</summary>
 
-The following files were used as context for generating this wiki page:
-
-- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/outputs/full_lineup/full_lineup_saaq15_comparison.md)
-- [src/Surrogate_Viz.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/src/Surrogate_Viz.jl)
-- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/README.md)
-- [test/runtests.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/test/runtests.jl)
-- [Research notes/notes.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/Research%20notes/notes.md)
+- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+- [src/Surrogate_Viz.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/Surrogate_Viz.jl)
+- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
+- [test/runtests.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/runtests.jl)
+- [Research notes/notes.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/notes.md)
 </details>
-
-# Routing Entropy
 
 Routing entropy is a critical telemetry metric within the Surrogate_Viz.jl project used to quantify the distribution and predictability of expert selection in Mixture-of-Experts (MoE) models. It is specifically tracked as part of the `latent_telemetry.csv` stream emitted during simulations of SAAQ (Spiking Adaptive Activity Quantization) rules.
 
 The metric serves as a diagnostic tool to evaluate how hardware-level constraints, such as L2 Normalization, impact the "resting state" of a model's routing logic. High entropy suggests a diverse utilization of experts, while low entropy or static entropy across different prompts might indicate a failure in the hardware's adaptation to specific input signals.
 
-Sources: [README.md:12](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:16](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md), [Research notes/notes.md:1]()
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md), [Research notes/notes.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/notes.md)
 
 ## Telemetry Integration
 
@@ -39,7 +33,7 @@ graph TD
     F --> G[Comparison Dashboards]
 ```
 The telemetry ingestion process identifies the routing entropy column to calculate mean and final states across different experimental conditions.
-Sources: [README.md:275](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:16](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
 
 ## Metrics and Comparison
 
@@ -52,7 +46,7 @@ In the context of MoE "Lineup" comparisons (e.g., SAAQ 1.5 Heartbeat Comparison)
 | **Mean entropy (on - off)** | The delta between the mean entropy of the treatment and baseline runs. |
 | **Final entropy (on - off)** | The delta between the final entropy states of the treatment and baseline runs. |
 
-Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md:18-28](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md), [README.md:275](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ### Observed Behaviors across Models
 Telemetric analysis across various MoE architectures shows distinct entropy signatures:
@@ -60,7 +54,7 @@ Telemetric analysis across various MoE architectures shows distinct entropy sign
 *   **Olmoe:** Exhibits slight variations (e.g., a final entropy delta of -1.0e-6) between heartbeat conditions.
 *   **Qwen3Moe / Gemma4 / DeepSeek2:** Frequently show stable entropy values (often 1.0) indicating full distribution across experts under standard prompt profiles.
 
-Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md:18-85](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
 
 ## Technical Implementation
 
@@ -71,7 +65,7 @@ Routing entropy analysis is implemented through shared utilities within the `Sur
 *   **`summarise_run`**: Aggregates telemetry, specifically capturing entropy statistics.
 *   **`pairwise_summary`**: Computes the deltas in entropy between paired runs to detect behavioral shifts induced by SAAQ rules.
 
-Sources: [README.md:275](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [test/runtests.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/main/test/runtests.jl)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [test/runtests.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/runtests.jl)
 
 ### Hardware Adaptation Research
 Research notes indicate that routing entropy (and its failure to change) is a key indicator of hardware "resting states." If entropy remains identical despite varying inputs (such as switching from math logic to Rust syntax prompts), it suggests that normalization layers may be creating a "lazy" state where the hardware fails to adapt to the signal.
@@ -89,13 +83,13 @@ sequenceDiagram
     Note right of E: If Entropy is static across prompts, adaptation failed.
 ```
 This diagram demonstrates the relationship between input signals, hardware normalization, and the resulting entropy metric used to validate adaptation.
-Sources: [Research notes/notes.md:1]()
+Sources: [Research notes/notes.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Research%20notes/notes.md)
 
 ## Summary
 Routing entropy provides a quantitative measure of expert selection health in MoE models. By tracking the `routing_entropy` column in `latent_telemetry.csv`, `Surrogate_Viz.jl` allows architects to verify that SAAQ rules and hardware normalization are effectively driving model adaptation rather than forcing the system into a static, non-responsive state.
 
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), checked against the code*
+*Sources: package tip `5128175` (main; julia = "1.12")*

@@ -1,25 +1,19 @@
-<!-- Cubic wiki source=rmems/Surrogate_Viz.jl pageRef=pg-paired-run-comparisons mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # Paired Run Mechanics
 
 <details>
 <summary>Relevant source files</summary>
 
-The following files were used as context for generating this wiki page:
-
-- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/README.md)
-- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/outputs/full_lineup/full_lineup_saaq15_comparison.md)
-- [outputs/olmoe-1b-7b/dashboards/saaq15_re4_heartbeat_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/outputs/olmoe-1b-7b/dashboards/saaq15_re4_heartbeat_comparison.md)
-- [test/fixtures/selected_runs.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/test/fixtures/selected_runs.toml)
-- [test/fixtures/bundles/successful_synthetic/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/test/fixtures/bundles/successful_synthetic/run_manifest.json)
-- [test/fixtures/bundles/successful_synthetic/summary.json](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/test/fixtures/bundles/successful_synthetic/summary.json)
+- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
+- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+- [outputs/olmoe_1b_7b_f16/dashboards/saaq15_re4_heartbeat_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/olmoe_1b_7b_f16/dashboards/saaq15_re4_heartbeat_comparison.md)
+- [test/fixtures/selected_runs.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/selected_runs.toml)
+- [test/fixtures/bundles/successful_synthetic/run_manifest.json](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/successful_synthetic/run_manifest.json)
+- [test/fixtures/bundles/successful_synthetic/summary.json](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/successful_synthetic/summary.json)
 </details>
-
-# Paired Run Mechanics
 
 Paired run mechanics refer to the architectural system within `Surrogate_Viz.jl` used to validate Mixture-of-Experts (MoE) models by comparing two distinct telemetry streams—typically a control run (baseline) and an experimental run (treatment). This system facilitates the detection of variance in routing behavior, SAAQ (Spiking Adaptive Activity Quantization) delta changes, and entropy shifts between different execution conditions.
 
-Sources: [README.md:1-12](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/olmoe-1b-7b/dashboards/saaq15_re4_heartbeat_comparison.md:1-10](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/olmoe-1b-7b/dashboards/saaq15_re4_heartbeat_comparison.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [outputs/olmoe_1b_7b_f16/dashboards/saaq15_re4_heartbeat_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/olmoe_1b_7b_f16/dashboards/saaq15_re4_heartbeat_comparison.md)
 
 ## Architecture and Data Flow
 
@@ -51,7 +45,7 @@ filter matched nothing** instead of dying silently: "no blessed runs matched",
 "expected exactly 1 baseline run, found N", or "expected exactly 1 treatment
 run, found N" — the actual cause is in the message, not in a fixed narrative.
 
-Sources: [README.md:83-90](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:155-165](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [test/fixtures/selected_runs.toml:1-26](https://github.com/rmems/Surrogate_Viz.jl/blob/main/test/fixtures/selected_runs.toml)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [test/fixtures/selected_runs.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/selected_runs.toml)
 
 ## Key Components and Functions
 
@@ -65,7 +59,7 @@ The implementation relies on several key modules and functions to handle the mat
 | `detect_delta_column` | Automatically identifies columns like `saaq_delta_q_v15_target` for analysis. |
 | `load_saaq_bundle` / `validate_saaq_bundle` | Validates the integrity and directory structure of ingested SAAQ artifacts. |
 
-Sources: [README.md:180-195](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:12-25](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
 
 ## Paired Run Data Schema
 
@@ -78,7 +72,7 @@ The manifest identifies the architectural parameters of the run to ensure the "T
 *   **telemetry_source**: The origin of the data (e.g., `csv_re4_path_tracing_telemetry`).
 *   **repeat_idx**: Used to ensure comparisons happen between the same deterministic repeat iteration.
 
-Sources: [test/fixtures/bundles/successful_synthetic/run_manifest.json:1-35](), [test/fixtures/selected_runs.toml:1-12](https://github.com/rmems/Surrogate_Viz.jl/blob/main/test/fixtures/selected_runs.toml)
+Sources: [test/fixtures/bundles/successful_synthetic/run_manifest.json:1-35](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/successful_synthetic/run_manifest.json#L1-L35), [test/fixtures/selected_runs.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/selected_runs.toml)
 
 ### Summary Metrics (`summary.json`)
 The summary provides the statistical data points used in the final dashboard tables.
@@ -86,7 +80,7 @@ The summary provides the statistical data points used in the final dashboard tab
 *   **latent_rows**: Number of rows in the telemetry CSV.
 *   **repeat_determinism**: A status flag indicating if the run matches previous iterations.
 
-Sources: [test/fixtures/bundles/successful_synthetic/summary.json:1-20]()
+Sources: [test/fixtures/bundles/successful_synthetic/summary.json:1-20](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/fixtures/bundles/successful_synthetic/summary.json#L1-L20)
 
 ## Comparison Metrics
 
@@ -99,7 +93,7 @@ The primary output of the Paired Run Mechanics is a set of differential metrics.
 | **Mean Entropy Delta** | Difference in routing entropy between experimental conditions. | Shows how much the "heartbeat" or signal affects expert routing diversity. |
 | **Paired Rows** | Total number of ticks where both runs have overlapping data. | Validates the temporal alignment of the telemetry. |
 
-Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md:25-35](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md), [outputs/olmoe-1b-7b/dashboards/saaq15_re4_heartbeat_comparison.md:15-30](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/olmoe-1b-7b/dashboards/saaq15_re4_heartbeat_comparison.md)
+Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md), [outputs/olmoe_1b_7b_f16/dashboards/saaq15_re4_heartbeat_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/olmoe_1b_7b_f16/dashboards/saaq15_re4_heartbeat_comparison.md)
 
 ## Compute Backend Abstraction
 
@@ -118,18 +112,18 @@ sequenceDiagram
     B-->>S: summary_metrics
 ```
 
-This allows the same mechanics to run on a `CPUBackend()` (Pure-Julia) or a `CUDABackend()` (GPU-accelerated via `CUDA.jl`) for compute-intensive Symbolic Regression or delta computations.
+`summarise_run` and `pairwise_summary` take `backend` as a keyword that defaults to `CPUBackend()`. `CUDABackend()` moves only the mean and max reductions to the GPU (in `Float32`). No paired-run script in the repo passes a backend, and SR is not routed through this layer. See [Compute Backends](Compute-Backends).
 
-Sources: [README.md:65-80](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:190-192](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Summary
 
 Paired Run Mechanics provide a standardized framework for validating model performance against baselines within the `Surrogate_Viz.jl` workbench. By utilizing structured bundles and a unified normalization pipeline, the system generates automated dashboards that highlight subtle shifts in routing entropy and quantization deltas, ensuring deterministic and reproducible analysis of MoE telemetry.
 
-Sources: [README.md:1-10](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:115-125](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
 
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), checked against the code*
+*Sources: package tip `5128175` (main; julia = "1.12")*

@@ -11,9 +11,9 @@ GPU runner — and why. **Source:** `.github/workflows/julia.yml`,
 | `test-cpu` | `julia.yml` | `ubuntu-latest` | no |
 | `test` | `julia.yml` | self-hosted (`Surrogate-Viz-sm120`) | yes — adds CUDA, runs the CUDA testset |
 | `gpu-preflight` | `julia.yml` | self-hosted | yes — host + container `nvidia-smi` |
-| `cuda-visuals` | `julia.yml` | self-hosted | yes — CUDA visual kernels (Julia 1.12 in pinned `nvidia/cuda` container) |
-| `build` | `docker-build.yml` | `ubuntu-latest` | no |
-| `publish` | `docker-publish.yml` | `ubuntu-latest` | no |
+| `cuda-visuals` | `julia.yml` | self-hosted | yes. Runs `.github/scripts/run_cuda_visuals.sh` in `nvidia/cuda:13.2.0-devel-ubuntu22.04` with Julia 1.12.0: asserts `CUDA.functional()`, runs walker density, path raster and spike overlay on 100 synthetic ticks (#63), then renders `plot_latent_space.jl` under `xvfb-run` |
+| `build` | `docker-build.yml` (pull requests to any branch, same-repo only; builds, `push: false`) | `ubuntu-latest` | no |
+| `publish` | `docker-publish.yml` (push to `main`) | `ubuntu-latest` | no |
 
 **Only GPU jobs run on the self-hosted host** (#50). The Docker jobs were moved
 to GitHub-hosted runners deliberately: building a CUDA image needs no GPU, and
@@ -56,8 +56,12 @@ one whose result can be trusted as a gate on external contributions.
 - [Compute Backends](Compute-Backends)
 
 
+## Self-hosted job guard
+
+`test`, `gpu-preflight` and `cuda-visuals` run only on `push`, or on pull requests whose head repo is this repository (`github.event.pull_request.head.repo.full_name == github.repository`). The `test` job sets `JULIA_DEPOT_PATH=${RUNNER_TEMP}/julia_depot` through `$GITHUB_ENV`, so every job gets a fresh depot. It then runs `Pkg.instantiate(); Pkg.add("CUDA")` and `Pkg.test()`.
+
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: `.github/workflows/`, `.github/RUNNER.md`, `Dockerfile` @ package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), checked against the code*
+*Sources: package tip `5128175` (main; julia = "1.12")*

@@ -1,34 +1,28 @@
-<!-- Cubic wiki source=rmems/Surrogate_Viz.jl pageRef=pg-home mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # Getting Started
 
 <details>
 <summary>Relevant source files</summary>
 
-The following files were used as context for generating this wiki page:
-
-- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/README.md)
-- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/Project.toml)
-- [dev/Manifest.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/dev/Manifest.toml)
-- [scripts/Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/scripts/Project.toml)
-- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
+- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Project.toml)
+- [dev/Manifest.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/dev/Manifest.toml)
+- [scripts/Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/scripts/Project.toml)
+- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
 </details>
-
-# Getting Started
 
 Surrogate_Viz.jl is a Julia-based workbench designed for Symbolic Regression (SR) and visualization of SAAQ (Spiking Adaptive Activity Quantization) telemetry. It serves as a downstream analysis tool for data emitted by the Rust-based `corinth-canal` simulator, consuming dual-SAAQ CSVs and tick telemetry to produce "hall-of-fame" mathematical discoveries and paired-run validation dashboards.
 
-Sources: [README.md:1-5](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:1-7](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
 
 ## Installation and Environment Setup
 
 The project is managed using Julia's `Pkg` manager. It includes a main project environment, a specialized `dev` environment, and a `scripts` environment for standalone execution.
 
 ### Prerequisites
-- Julia 1.12 or higher.
+- Julia 1.12 (`[compat] julia = "1.12"`, so any 1.x from 1.12 up; CI uses `"1.12"`).
 - (Optional) NVIDIA GPU for CUDA acceleration.
 
-Sources: [Project.toml:29](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml), [dev/Manifest.toml:3](https://github.com/rmems/Surrogate_Viz.jl/blob/main/dev/Manifest.toml), [README.md:10-14](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Project.toml), [dev/Manifest.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/dev/Manifest.toml), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ### Initial Setup
 To install all necessary dependencies, including core packages like `SymbolicRegression`, `DataFrames`, and `Plots`, execute the following commands in the repository root:
@@ -41,7 +35,7 @@ julia --project=. -e 'using Pkg; Pkg.instantiate()'
 julia --project=. -e 'using Pkg; Pkg.test()'
 ```
 
-Sources: [README.md:11-14](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [Project.toml:5-15](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Project.toml)
 
 ## System Architecture and Data Flow
 
@@ -61,7 +55,7 @@ graph TD
 ```
 The system consumes `run_manifest.json` and `summary.json` files alongside telemetry CSVs to build comparative metrics.
 
-Sources: [README.md:120-130](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:175-185](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:9-15](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
 
 ### Core Components
 | Component | Responsibility |
@@ -71,7 +65,7 @@ Sources: [README.md:120-130](https://github.com/rmems/Surrogate_Viz.jl/blob/main
 | **SymbolicRegression.jl** | The engine used for discovering mathematical surrogates of latent telemetry. |
 | **GrokOzempic** | specialized validator and loader for grok-ozempic report bundles. |
 
-Sources: [README.md:65-75](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:135-145](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [Project.toml:13](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Project.toml)
 
 ## Compute Backends
 
@@ -86,10 +80,25 @@ To use GPU acceleration, you must explicitly add the CUDA package:
 ```julia
 using Pkg; Pkg.add("CUDA")
 using CUDA
-# Pass backend=CUDABackend() to compatible functions
+# summarise_run / pairwise_summary: backend=CUDABackend() keyword
+# compute_delta_per_tick(features, CUDABackend()): positional
+# prepare_path_raster / prepare_spike_overlay default to CUDABackend()
 ```
 
-Sources: [README.md:85-110](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [Project.toml:17-21](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml)
+See [CUDA Acceleration](CUDA-Acceleration) for the fallback rules.
+
+### First plot and SR dry run
+
+```bash
+# 3-panel PNG from the tracked 10,000-tick OLMoE math/logic file
+julia plot_latent_space.jl data/math_logic_tick_telemetry.txt map_olmoe_math_logic.png
+# SR against a measured quality target, manifest only
+QUALITY_CSV=path/to/tau_sweep.csv SR_ITERATIONS=0 julia SAAQ_quality_discovery.jl
+```
+
+See [Latent Space Plotting](Latent-Space-Plotting) and [SAAQ Quality Discovery](SAAQ-Quality-Discovery).
+
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/Project.toml)
 
 ## SAAQ Bundle Management
 
@@ -116,7 +125,7 @@ julia --project=. scripts/validate_saaq_bundle.jl test/fixtures/bundles/successf
 julia --project=. scripts/ingest_saaq_bundles.jl test/fixtures/bundles/ /tmp/saaq_normalized/
 ```
 
-Sources: [README.md:17-25](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:120-134](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ## Validation and Reporting
 
@@ -131,21 +140,21 @@ Reports compare runs based on the following telemetry columns:
 | **Entropy** | `routing_entropy` |
 | **Timing** | Measured in milliseconds (ms) |
 
-Sources: [README.md:205-215](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:12-25](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
 
 ### Legacy Lineup Analysis
 For historical analysis, the `compare_full_lineup_saaq1_5.jl` script generates cross-model delta summaries for families such as Olmoe, Qwen3Moe, and DeepSeek2.
 
-Sources: [README.md:190-200](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:100-110](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/outputs/full_lineup/full_lineup_saaq15_comparison.md)
 
 ## Summary
 
-Surrogate_Viz.jl provides a robust framework for validating SAAQ telemetry through normalization, GPU-accelerated delta computation, and symbolic discovery. By automating the transition from raw simulator output to formatted CSV tables and HTML dashboards, it enables consistent evaluation of Mixture-of-Experts (MoE) target models within the `corinth-canal` ecosystem.
+Surrogate_Viz.jl provides a robust framework for validating SAAQ telemetry through normalization, optional GPU kernels (with a CPU fallback), and symbolic discovery. By automating the transition from raw simulator output to formatted CSV tables and HTML dashboards, it enables consistent evaluation of Mixture-of-Experts (MoE) target models within the `corinth-canal` ecosystem.
 
-Sources: [README.md:5-9](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:135-140](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md), [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/README.md)
 
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), checked against the code*
+*Sources: package tip `5128175` (main; julia = "1.12")*

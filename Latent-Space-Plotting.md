@@ -1,72 +1,77 @@
-<!-- Cubic wiki source=rmems/Surrogate_Viz.jl pageRef=pg-latent-space-plotting mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # Latent Space Plotting
 
 <details>
 <summary>Relevant source files</summary>
 
-- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/README.md)
-- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/Project.toml)
-- [scripts/Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/scripts/Project.toml)
-- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+- [plot_latent_space.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/plot_latent_space.jl)
+- [src/kernels.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/kernels.jl)
+- [src/labels.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/labels.jl)
+- [data/math_logic_tick_telemetry.txt](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/data/math_logic_tick_telemetry.txt)
+- [plot_saaq1_5_validation.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/plot_saaq1_5_validation.jl)
 </details>
 
-# Latent Space Plotting
+`plot_latent_space.jl` renders a three-panel PNG of how the SNN router's `best_walker` moves over ticks. It is the only script that uses the CUDA visual kernels (#45, #63). Other plotting scripts produce paired-run dashboards: see [SAAQ 1.5 Validation Dashboard](SAAQ-15-Validation-Dashboard), [Full Lineup Comparison](Full-Lineup-Comparison) and [Static HTML Dashboards](Static-HTML-Dashboards).
 
-Latent Space Plotting within the `Surrogate_Viz.jl` project serves as a visualization workbench for exploring and validating telemetry emitted by the `corinth-canal` simulator. It focuses on population-level latent telemetry and SAAQ delta signals generated during model runs.
+## Usage
 
-Sources: [README.md:1-8](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:130-134](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+```bash
+julia plot_latent_space.jl [tick_file] [output_png] [latent_csv]
+```
 
-## Architecture and Data Flow
+| Argument | Default | Notes |
+|---|---|---|
+| `tick_file` | `data/math_logic_tick_telemetry.txt` | Lines matching `^tick=(\d+)\s+best_walker=(\d+)`; extra fields after `best_walker` are ignored |
+| `output_png` | `map_olmoe_math_logic.png` | Written with `savefig` |
+| `latent_csv` | none | Optional CSV with `avg_pop_firing_rate_hz`; turns the third panel into a firing-rate overlay |
+
+The script sets `GKSwstype=100` and `QT_QPA_PLATFORM=offscreen` (unless already set) so it runs headlessly. `main()` runs only when the file is executed directly (`abspath(PROGRAM_FILE) == @__FILE__`). The `Pkg.activate(@__DIR__)` on line 2 is **not** guarded, so `include`-ing the file still switches the active project.
+
+If the latent CSV's row count differs from the number of tick rows, the script warns and falls back to the walker-visit overlay.
+
+Sources: [plot_latent_space.jl#L1-L73](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/plot_latent_space.jl#L1-L73), [plot_latent_space.jl#L179-L201](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/plot_latent_space.jl#L179-L201)
+
+## Pipeline
 
 ```mermaid
 flowchart TD
-    A[corinth-canal Artifacts] -->|import_corinth_runs.jl| B[Local Data Store]
-    B --> C{Plotting Scripts}
-    C --> D[plot_latent_space.jl]
-    C --> E[plot_saaq1_5_validation.jl]
-    D --> F[Latent Exploration Plots]
-    E --> G[Validation Dashboards]
-    F & G --> H[outputs/ Model Slug /]
+    Tick["tick_telemetry text file"] --> Load["load_tick_data: tick, best_walker"]
+    Latent["optional latent_telemetry.csv"] --> Fire["load_firing_weights: avg_pop_firing_rate_hz"]
+    Load --> Backend{"has_cuda()?"}
+    Backend -->|"yes"| CUDAB["CUDABackend()"]
+    Backend -->|"no"| CPUB["CPUBackend()"]
+    CUDAB --> Kern["prepare_path_raster, prepare_spike_overlay, walker_density_bins_and_counts"]
+    CPUB --> Kern
+    Fire --> Kern
+    Kern --> P1["Panel 1: SNN Routing Path Over Time"]
+    Kern --> P2["Panel 2: Best Walker Firing Density"]
+    Kern --> P3["Panel 3: Spiking Overlay"]
+    P1 --> PNG["3x1 PNG, 1400x1200 at 180 dpi"]
+    P2 --> PNG
+    P3 --> PNG
 ```
-Sources: [README.md:120-134](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:183-195](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
 
-## Key Components and Tools
+## Panels
 
-| Dependency | Purpose |
-|---|---|
-| `Plots` | Primary visualization engine |
-| `DataFrames` | Structured manipulation of latent telemetry CSVs |
-| `CSV` | Ingestion of `latent_telemetry.csv` |
-| `SymbolicRegression` | Latent discovery patterns |
+| Panel | Data | Plot |
+|---|---|---|
+| **SNN Routing Path Over Time** | `prepare_path_raster`, 256 tick bins × 128 walker bins, `max_walker = 2047` | `:hot` heatmap with the raw `(tick, best_walker)` points scattered on top |
+| **Best Walker Firing Density** | `walker_density_bins_and_counts`, 32 bins over 0–2047 | Bar chart |
+| **Spiking Overlay** | `prepare_spike_overlay`, same grid. Its title says "(walker visits)" without a latent CSV and "(population firing)" with one. | `:inferno` heatmap of the per-bin mean |
 
-### Primary Plotting Scripts
+Titles get a " (CUDA)" suffix when the CUDA backend was chosen. Axis labels come from `pretty_column` in the [Label Registry](Label-Registry), for example "Tick" and "Best Walker Index". The heatmaps use `yflip=true` with `ylims=(0, 2047)`, so high walker indices are at the top. A code comment explains that GR cannot take `ylims=(2047, 0)`.
 
-| Script | Functionality |
-|---|---|
-| `plot_latent_space.jl` | Explores the population-level latent telemetry space |
-| `plot_saaq1_5_validation.jl` | Paired-run validation dashboards |
-| `compare_full_lineup_saaq1_5.jl` | Cross-model comparison plots |
+Non-finite firing values become `NaN` before binning and are dropped from the overlay mean. Empty bins stay `0.0`, so the PNG has no `NaN` holes. See [CUDA Acceleration](CUDA-Acceleration#path-raster-and-spike-overlay-63).
 
-Sources: [README.md:120-134](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [Project.toml:5-15](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml)
+Sources: [plot_latent_space.jl#L83-L177](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/plot_latent_space.jl#L83-L177)
 
-## Metric Visualization
+## Sample data
 
-*   **SAAQ Delta:** columns like `saaq_delta_q_v15_target`
-*   **Routing Entropy:** `routing_entropy` column
-*   **Heartbeat Comparisons:** `heartbeat_on` vs `heartbeat_off`
+`data/math_logic_tick_telemetry.txt` is tracked and holds 10,000 tick rows. The test `first OLMoE math_logic tick raster — no NaN in grids` loads it, and so does the `cuda-visuals` CI script (`xvfb-run -a julia plot_latent_space.jl data/math_logic_tick_telemetry.txt /tmp/ci_map.png`). `data/english_snn_tick_telemetry.txt` is also tracked.
 
-## Validation Dashboards
-
-Dashboards via `scripts/build_saaq_dashboard.jl` typically include:
-1. Run overview table
-2. Metric trends over time
-3. Paired treatment vs baseline comparison
-
-Sources: [README.md:104-115](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [test/runtests.jl#L863-L880](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/runtests.jl#L863-L880), [.github/scripts/run_cuda_visuals.sh](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/.github/scripts/run_cuda_visuals.sh)
 
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `5128175` (main; julia = "1.12")*

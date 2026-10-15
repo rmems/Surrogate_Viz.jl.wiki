@@ -1,130 +1,73 @@
-<!-- Cubic wiki source=rmems/Surrogate_Viz.jl pageRef=pg-latent-space-discovery mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # Latent Space Discovery
 
 <details>
 <summary>Relevant source files</summary>
 
-The following files were used as context for generating this wiki page:
-
-- [README.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/README.md)
-- [Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/Project.toml)
-- [dev/Project.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/dev/Project.toml)
-- [dev/Manifest.toml](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/dev/Manifest.toml)
-- [outputs/full_lineup/full_lineup_saaq15_comparison.md](https://github.com/rmems/Surrogate_Viz.jl/blob/e01be2e65b9235c4c01a71499b9dfa0ffc187338/outputs/full_lineup/full_lineup_saaq15_comparison.md)
-
+- [SAAQ_latent_discovery.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/SAAQ_latent_discovery.jl)
+- [src/Surrogate_Viz.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/Surrogate_Viz.jl)
+- [import_corinth_runs.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/import_corinth_runs.jl)
+- [data/corinth_runs/imported_runs_index.csv](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/data/corinth_runs/imported_runs_index.csv)
+- [test/runtests.jl](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/runtests.jl)
 </details>
 
-# Latent Space Discovery
+`SAAQ_latent_discovery.jl` runs `SymbolicRegression.jl` over the population-level latent telemetry of corinth-canal runs that have been imported into `data/corinth_runs/`. It processes one run at a time, picked from `data/selected_runs.toml`.
 
-Latent Space Discovery in `Surrogate_Viz.jl` refers to the systematic exploration and symbolic modeling of high-dimensional internal activations within Mixture-of-Experts (MoE) models. The process utilizes telemetry data—specifically latent row data and routing entropy—emitted by the `corinth-canal` Rust simulator to discover symbolic relationships through `SymbolicRegression.jl`.
+> **Limitation (from the code):** the target column `saaq_delta_q_target` was produced by the hand-written SAAQ formula. A search over it can only rediscover that formula, so it cannot show whether SAAQ predicts quantization quality. To fit a measured quality target, use [SAAQ Quality Discovery](SAAQ-Quality-Discovery) (#64).
 
-The primary goal of this module is to analyze how specific control signals, such as SAAQ (Spiking Adaptive Activity Quantization) rules, influence the latent representation and routing behavior across various model families like OLMoE, Qwen, and DeepSeek.
+## Inputs
 
-Sources: [README.md:1-12](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:112-118](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:1-10](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+| Item | Value |
+|---|---|
+| Run list | `data/selected_runs.toml` (`[[runs]]` entries; the file is gitignored, so it is local only) |
+| Telemetry file | `imported_latent_path(run)` = `data/corinth_runs/<model>/<telemetry_source>/<condition>/<id>/latent_telemetry.csv`, where every component is checked by `validate_path_component` |
+| Required columns | `avg_pop_firing_rate_hz`, `membrane_dv_dt`, `routing_entropy`, `saaq_delta_q_prev`, `saaq_delta_q_target` |
+| Features | `avg_pop_firing_rate_hz`, `membrane_dv_dt`, `routing_entropy`, `saaq_delta_q_prev` |
+| Target | `saaq_delta_q_target` |
 
-## Architecture and Data Flow
+Run selection uses environment variables. `RUN_ID` picks one run. Otherwise any combination of `MODEL`, `CAMPAIGN`, `CONDITION`, `REPEAT_IDX`, `TELEMETRY_SOURCE` and `RULE` filters the list, and no match is an error. `SR_ITERATIONS` defaults to `30`; `0` writes the manifest only.
 
-The discovery pipeline follows a one-way data flow where synthetic or real telemetry is ingested, normalized, and then processed via Symbolic Regression or visualization scripts.
+Sources: [SAAQ_latent_discovery.jl#L1-L48](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/SAAQ_latent_discovery.jl#L1-L48), [SAAQ_latent_discovery.jl#L150-L170](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/SAAQ_latent_discovery.jl#L150-L170), [src/Surrogate_Viz.jl#L21-L27](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/src/Surrogate_Viz.jl#L21-L27)
+
+## Flow
 
 ```mermaid
 flowchart TD
-    A[corinth-canal Simulator] -->|Telemetry CSV/TXT| B(data/corinth_runs/)
-    B --> C{Ingestion Scripts}
-    C -->|Normalizes| D[Normalized CSV Tables]
-    D --> E[SAAQ_latent_discovery.jl]
-    D --> F[plot_latent_space.jl]
-    E -->|Symbolic Search| G[Hall-of-Fame Results]
-    F -->|Visualization| H[Latent Space Plots]
-    G --> I[outputs/sr_results/]
+    CC["corinth-canal run artifacts"] -->|"import_corinth_runs.jl"| Imp["data/corinth_runs/model/source/condition/id/"]
+    Sel["data/selected_runs.toml"] --> Pick["select_runs: RUN_ID or metadata filters"]
+    Pick --> Path["imported_latent_path(run)"]
+    Imp --> Path
+    Path -->|"file missing: warn and skip"| Next["next run"]
+    Path --> Val["validate_columns REQUIRED_COLS"]
+    Val --> Mat["build_feature_matrix"]
+    Mat --> Meta["outputs/model/sr_results/id/sr_manifest.json"]
+    Meta -->|"SR_ITERATIONS > 0"| SR["equation_search, Pareto front"]
+    SR --> Front["pareto_front.csv"]
 ```
-The diagram shows the transition from raw simulator output to symbolic discovery and visualization. 
-Sources: [README.md:112-118](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:143-154](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
 
-### Telemetry Components
-Latent Space Discovery relies on two primary telemetry streams imported from the simulator:
+SR options: binary `+ - * /`, unary `exp`, `sqrt`, `square`, `maxsize = 15`, `parsimony = 0.01`, `npopulations = 20`, `output_directory` set to the run's output directory. Discovery does not use the `ComputeBackend` layer; the SR search runs on the CPU.
 
-| Component | File Source | Description |
-|---|---|---|
-| **Latent Telemetry** | `latent_telemetry.csv` | Contains population-level SAAQ telemetry (`avg_pop_firing_rate_hz`, `membrane_dv_dt`, `routing_entropy`, SAAQ delta columns). |
-| **Tick Telemetry** | `tick_telemetry.txt` | Provides fine-grained timing and event data per execution tick. |
-| **Run Summary** | `summary.json` | Includes metadata on ticks completed, latent rows, and determinism. |
+Sources: [SAAQ_latent_discovery.jl#L104-L230](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/SAAQ_latent_discovery.jl#L104-L230)
 
-Sources: [README.md:166-175](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:12-20](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
+## Imported runs
 
-## Symbolic Regression over Latent Space
+`data/corinth_runs/imported_runs_index.csv` is tracked and lists the imported runs, with columns `id, model, family, telemetry_source, condition, repeat_idx, rule, blessed, import_mode`. The rows use telemetry source `csv_re4_path_tracing_telemetry`, prompt-profile conditions such as `sviz_math_logic` and `sviz_rust_syntax`, and rule `SaaqV1_5SqrtRate`. See [Importing Corinth Runs](Importing-Corinth-Runs).
 
-The project utilizes `SymbolicRegression.jl` to find mathematical expressions that describe the behavior of the latent space under different SAAQ conditions.
+The model roster is `KNOWN_MODEL_SLUGS` in `src/labels.jl` (8 slugs); see [Label Registry](Label-Registry).
 
-*   **Script:** `SAAQ_latent_discovery.jl` performs SR over population-level latent telemetry.
-*   **Target Variables:** A key target is the `saaq_delta_q_v15_target`, which represents the quantization delta influenced by SAAQ rules.
-*   **Features:** The population-level columns `avg_pop_firing_rate_hz`, `membrane_dv_dt`, `routing_entropy`, `saaq_delta_q_prev`.
+## Hardware-telemetry prototype (`SAAQ_discovery.jl`, #60)
 
-Sources: [README.md:113](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:19-20](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md), [Project.toml:13](https://github.com/rmems/Surrogate_Viz.jl/blob/main/Project.toml)
+`SAAQ_discovery.jl` is a separate prototype. Its `main()` is guarded by a `PROGRAM_FILE` check, and it uses the current `SymbolicRegression.jl` API. Its header states its limits: the SNN firing-rate feature is a stand-in derived from GPU temperature, and the target is a normalised power sum built from the same hardware channels in `data/hardware_telemetry.csv`, not an observed compression level. It is a pipeline exercise, not evidence about the SNN.
 
-### `SAAQ_discovery.jl` refactor (#60)
+Sources: [SAAQ_discovery.jl#L1-L16](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/SAAQ_discovery.jl#L1-L16)
 
-The hardware-telemetry discovery prototype now has a `main()` guarded by a
-`PROGRAM_FILE` check — loading the file (e.g. from the test suite) no longer
-activates a project or runs the pipeline as a side effect. It uses the modern
-`SymbolicRegression.jl` API, and its header is explicit about what the script
-does *not* prove: the SNN firing-rate feature is a stand-in derived from GPU
-temperature, and the target is a normalized power sum, not an observed
-compression level. Read that header before trusting any output.
+## Tests
 
-### Backend Abstraction
-Discovery tasks can be accelerated depending on available hardware, managed through a `ComputeBackend` abstraction.
+`SAAQ_latent_discovery — column validation with fixture`, `— feature matrix shape` and `— run selection by RUN_ID` in `test/runtests.jl`. The smoke tests load the script without running `main()`.
 
-```mermaid
-classDiagram
-    class ComputeBackend {
-        <<interface>>
-        +summarise_run()
-        +pairwise_summary()
-    }
-    class CPUBackend {
-        +Pure Julia implementation
-    }
-    class CUDABackend {
-        +CUDA.jl acceleration
-        +CPU Fallback
-    }
-    ComputeBackend <|-- CPUBackend
-    ComputeBackend <|-- CUDABackend
-```
-The discovery engine supports both standard CPU execution and optional GPU acceleration via CUDA. 
-Sources: [README.md:122-132](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [dev/Project.toml:7-9](https://github.com/rmems/Surrogate_Viz.jl/blob/main/dev/Project.toml)
-
-## Comparative Analysis and Validation
-
-Latent Space Discovery involves comparing "baseline" vs "treatment" runs (traditionally `heartbeat_off` vs `heartbeat_on`) to observe shifts in the latent manifold.
-
-### Key Metrics for Discovery
-When exploring latent spaces, the following metrics are tracked across the "Full Lineup" of models:
-
-*   **Mean/Max Delta:** The difference in quantization targets between paired runs.
-*   **Routing Entropy:** A measure of expert distribution in the MoE architecture.
-*   **Paired Rows:** The count of synchronized telemetry steps between two runs.
-
-Sources: [outputs/full_lineup/full_lineup_saaq15_comparison.md:22-35](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md), [README.md:135-141](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
-
-### Active Model Lineup
-The discovery process is currently targeted at the following MoE families:
-1.  **Olmoe:** `olmoe_1b_7b_f16`
-2.  **Qwen3Moe:** `qwen3_moe_iq3_m`
-3.  **Gemma4:** `gemma4_26b_a4b_iq4_nl`
-4.  **DeepSeek2:** `deepseek_coder_v2_lite_q6_k_l`
-5.  **LlamaMoe:** `llama_3_2_dark_champion_q5_k_m`
-
-Sources: [README.md:37-47](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [outputs/full_lineup/full_lineup_saaq15_comparison.md:83-90](https://github.com/rmems/Surrogate_Viz.jl/blob/main/outputs/full_lineup/full_lineup_saaq15_comparison.md)
-
-## Summary
-Latent Space Discovery in this workbench provides the tooling to translate high-dimensional MoE activation telemetry into interpretable symbolic models. By integrating `SymbolicRegression.jl` with normalized telemetry from the `corinth-canal` simulator, the system enables researchers to validate the impact of SAAQ rules on model routing and activation precision.
-
-Sources: [README.md:4-8](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md), [README.md:156-160](https://github.com/rmems/Surrogate_Viz.jl/blob/main/README.md)
+Sources: [test/runtests.jl#L325-L364](https://github.com/rmems/Surrogate_Viz.jl/blob/512817521912c83de8bb2daeddae34ad5c0f05bc/test/runtests.jl#L325-L364)
 
 ---
 
-*Last updated: 2026-09-17*
-*Updated by: KAI (wiki refresh)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/Surrogate_Viz.jl) · package tip `1a0d559`*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `5128175` (main; julia = "1.12")*
