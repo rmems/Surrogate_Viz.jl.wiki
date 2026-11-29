@@ -1,6 +1,8 @@
-![Surrogate_Viz.jl banner](images/banner.jpg)
-
 # Surrogate_Viz.jl
+
+![Layered translucent latent-space contours with tiny trajectories sweeping across a qualitative field](assets/wiki-cover.png)
+
+*Wiki cover illustration by Codex (OpenAI).*
 
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/Surrogate_Viz.jl?branch=main)
 
