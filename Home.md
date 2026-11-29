@@ -47,5 +47,12 @@ julia plot_latent_space.jl data/math_logic_tick_telemetry.txt map_olmoe_math_log
 ---
 
 *Last updated: 2026-10-15*
-*Updated by: Wiki Keeper (Grok Bot), written from the code*
 *Sources: package tip `5128175` (main; no version in Project.toml; julia = "1.12")*
+
+## Latest documentation refresh
+
+- [Current CI and runner topology](CI-Docker-and-Runners#current-ci-and-runner-topology)
+- [Devin DeepWiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/Surrogate_Viz.jl?branch=main)
+- [Repository revision reviewed](https://github.com/rmems/Surrogate_Viz.jl/tree/5b1cf698a79984cf0028e6e3fdc5e3aa2ffb154a)
+
+*Wiki updates by Codex (OpenAI).*
